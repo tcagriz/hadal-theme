@@ -17,13 +17,16 @@
 
 - Keep the extension manifest, theme metadata, README and repository metadata
   consistent.
-- The extension ID must remain unique in the Zed registry. Do not choose or
-  change an ID without checking the current registry for collisions.
+- Keep the extension ID `hadal-abyss-theme`, which is distinct from the existing
+  registry's `hadal-theme` entry. Recheck registry collisions before submission.
 - Keep the current `$schema` identifier and valid Zed theme schema shape.
 - Preserve terminal ANSI colors, UI states and syntax coverage when changing
   mappings.
 - Do not add one-off colors outside the shared Hadal palette.
 - Do not claim catalog availability until the package is actually accepted.
+- Follow `PUBLISHING.md` for registry submission preparation. Do not open or
+  respond to the upstream Zed registry PR autonomously; a human contributor must
+  author the submission and maintainer replies.
 
 ## Validation
 
@@ -37,5 +40,5 @@ python3 -c 'import pathlib, tomllib; tomllib.loads(pathlib.Path("extension.toml"
 ```
 
 When Zed is available, use **Extensions → Install Dev Extension** with this
-repository, then verify that the Hadal theme appears in the Theme Selector and
+repository, then verify that the Hadal Abyss theme appears in the Theme Selector and
 loads without errors. Confirm that `LICENSE` remains at the package root.
