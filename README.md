@@ -27,7 +27,7 @@ Other ports are installed from this monorepo:
 
 | Tool | Install |
 | --- | --- |
-| [Zed](https://github.com/tcagriz/hadal-zed) | manual theme file; not yet in the Zed extension catalog |
+| [Zed](https://github.com/tcagriz/hadal-zed) | `hadal-abyss-theme`; manual install until catalog submission |
 | herdr-app | `./install.sh herdr-app` |
 | Ghostty | `./install.sh ghostty` |
 | cmux | `./install.sh ghostty snippets` |
@@ -114,8 +114,10 @@ Open the herdr-app settings and select the theme named **hadal**.
 
 ### Zed
 
-Hadal is not currently published in the Zed extension catalog. The catalog already
-contains a different extension named Hadal, so do not install a theme by search alone.
+Hadal Abyss is not currently published in the Zed extension catalog. The catalog
+already contains a different `hadal-theme` extension, so this package uses the
+distinct ID `hadal-abyss-theme`; do not install it by searching for generic
+`Hadal`.
 
 On macOS or Linux, `./install.sh zed` installs
 `~/.config/zed/themes/hadal.json`. On Windows, copy `zed/themes/hadal.json` to
@@ -127,7 +129,7 @@ In Zed's `settings.json`:
 "theme": {
   "mode": "dark",
   "light": "One Light",
-  "dark": "Hadal"
+  "dark": "Hadal Abyss"
 }
 ```
 

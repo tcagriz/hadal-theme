@@ -90,8 +90,10 @@ def validate_manifest(path: Path) -> dict:
         or any(not isinstance(author, str) or not author.strip() for author in authors)
     ):
         raise ZedExtensionError("extension.toml: authors must be a non-empty string list")
-    if manifest["id"] != "hadal":
-        raise ZedExtensionError("extension.toml: id must remain hadal")
+    if manifest["id"] != "hadal-abyss-theme":
+        raise ZedExtensionError("extension.toml: id must be hadal-abyss-theme")
+    if not manifest["id"].endswith("-theme"):
+        raise ZedExtensionError("extension.toml: theme id must end with -theme")
     if manifest["repository"] != "https://github.com/tcagriz/hadal-zed":
         raise ZedExtensionError(
             "extension.toml: repository must point to tcagriz/hadal-zed"
@@ -195,8 +197,8 @@ def validate_theme(path: Path, manifest: dict) -> dict:
         raise ZedExtensionError("theme file must contain exactly one theme")
 
     entry = themes[0]
-    if entry.get("name") != manifest["name"]:
-        raise ZedExtensionError("theme entry name must match extension.toml")
+    if entry.get("name") != "Hadal Abyss":
+        raise ZedExtensionError("theme entry name must be Hadal Abyss")
     if entry.get("appearance") != "dark":
         raise ZedExtensionError("theme appearance must be dark")
     style = entry.get("style")

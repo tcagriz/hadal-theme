@@ -558,6 +558,8 @@ return {{
 
 
 def zed():
+    family_name = "Hadal Abyss Theme"
+    theme_name = "Hadal Abyss"
     T = "#00000000"
     a = lambda color, alpha: color + alpha
     t = P["tints"]
@@ -654,9 +656,9 @@ def zed():
     }
     data = {
         "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
-        "name": "Hadal",
+        "name": family_name,
         "author": "tcagriz",
-        "themes": [{"name": "Hadal", "appearance": "dark", "style": style}],
+        "themes": [{"name": theme_name, "appearance": "dark", "style": style}],
     }
     return json.dumps(data, indent=2) + "\n"
 

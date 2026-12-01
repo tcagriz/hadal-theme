@@ -1,12 +1,13 @@
-# Hadal for Zed
+# Hadal Abyss for Zed
 
 A deep-sea dark theme for [Zed](https://zed.dev), based on the VS Code Abyss theme.
 
 ## Install
 
-Hadal is **not currently published in the Zed extension catalog**. The catalog
-contains a different extension named Hadal, so do not install it by searching for
-`Hadal` in the Extensions panel.
+Hadal Abyss is **not currently published in the Zed extension catalog**. The
+catalog already contains a different `hadal-theme` extension, so this package uses
+the distinct ID `hadal-abyss-theme`. Do not install it by searching for the
+generic name `Hadal`.
 
 Install this theme manually by copying `themes/hadal.json` to:
 
@@ -28,7 +29,7 @@ Then select **Hadal** in Zed's Theme Selector, or add it to `settings.json`:
 "theme": {
   "mode": "dark",
   "light": "One Light",
-  "dark": "Hadal"
+  "dark": "Hadal Abyss"
 }
 ```
 
@@ -43,7 +44,7 @@ python3 tests/check_extension.py --package /tmp/hadal-zed-extension.tar.gz
 ```
 
 In Zed, open **Extensions → Install Dev Extension**, select this repository,
-then open the Theme Selector and choose **Hadal**. Reload the window if needed
+then open the Theme Selector and choose **Hadal Abyss**. Reload the window if needed
 and confirm the editor, terminal and UI render without errors.
 
 ## Update and uninstall

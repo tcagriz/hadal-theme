@@ -172,7 +172,15 @@ class ZedExtensionTest(unittest.TestCase):
         theme = json.loads((self.root / "themes" / "hadal.json").read_text())
         theme["themes"][0]["name"] = "Other"
         (self.root / "themes" / "hadal.json").write_text(json.dumps(theme))
-        self.assert_invalid("theme entry name must match")
+        self.assert_invalid("theme entry name must be Hadal Abyss")
+
+    def test_registry_collision_names_are_explicit(self):
+        manifest = (ROOT / "extension.toml").read_text()
+        manifest = manifest.replace(
+            'id = "hadal-abyss-theme"', 'id = "hadal"'
+        )
+        (self.root / "extension.toml").write_text(manifest)
+        self.assert_invalid("id must be hadal-abyss-theme")
 
 
 if __name__ == "__main__":

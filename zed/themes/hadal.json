@@ -1,10 +1,10 @@
 {
   "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
-  "name": "Hadal",
+  "name": "Hadal Abyss Theme",
   "author": "tcagriz",
   "themes": [
     {
-      "name": "Hadal",
+      "name": "Hadal Abyss",
       "appearance": "dark",
       "style": {
         "border": "#2b2b4a",

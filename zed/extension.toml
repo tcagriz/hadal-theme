@@ -1,7 +1,7 @@
-id = "hadal"
-name = "Hadal"
+id = "hadal-abyss-theme"
+name = "Hadal Abyss Theme"
 version = "0.1.0"
 schema_version = 1
 authors = ["tcagriz"]
-description = "A deep-sea dark theme, based on the VS Code Abyss theme."
+description = "A deep-sea dark theme based on the VS Code Abyss color theme."
 repository = "https://github.com/tcagriz/hadal-zed"
