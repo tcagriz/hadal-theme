@@ -9,25 +9,28 @@ permissions:
 
 jobs:
   test:
+    name: Neovim ${{ matrix.neovim.version }}
     strategy:
       fail-fast: false
       matrix:
         neovim:
-          - "stable"
-          - "0.10.4"
+          - version: "0.12.7"
+            sha256: "bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12"
+          - version: "0.10.4"
+            sha256: "95aaa8e89473f5421114f2787c13ae0ec6e11ebbd1a13a1bd6fcf63420f8073f"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Neovim
+        env:
+          NEOVIM_VERSION: ${{ matrix.neovim.version }}
+          NEOVIM_SHA256: ${{ matrix.neovim.sha256 }}
         run: |
-          if [ "${{ matrix.neovim }}" = stable ]; then
-            curl -fsSL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz \
-              -o /tmp/nvim.tar.gz
-          else
-            curl -fsSL \
-              "https://github.com/neovim/neovim/releases/download/v${{ matrix.neovim }}/nvim-linux-x86_64.tar.gz" \
-              -o /tmp/nvim.tar.gz
-          fi
+          curl -fsSL \
+            "https://github.com/neovim/neovim/releases/download/v${NEOVIM_VERSION}/nvim-linux-x86_64.tar.gz" \
+            -o /tmp/nvim.tar.gz
+          printf '%s  %s\n' "$NEOVIM_SHA256" /tmp/nvim.tar.gz |
+            sha256sum --check -
           mkdir -p /tmp/nvim
           tar -xzf /tmp/nvim.tar.gz -C /tmp/nvim --strip-components=1
           echo /tmp/nvim/bin >> "$GITHUB_PATH"

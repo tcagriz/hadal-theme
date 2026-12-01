@@ -14,7 +14,9 @@ installation examples and Neovim plugin metadata.
 - Neovim 0.10 or newer
 - A true-color terminal is recommended
 
-CI verifies Neovim 0.10.4 and the current stable release from clean checkouts.
+CI verifies Neovim 0.10.4 and a pinned stable release from clean checkouts.
+Downloaded CI archives are verified against reviewed SHA-256 digests before
+execution.
 
 ## Install with lazy.nvim
 

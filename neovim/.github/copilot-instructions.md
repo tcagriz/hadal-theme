@@ -25,6 +25,8 @@
 - Keep the bufferline integration optional. Evaluating `lazy.lua` must not
   require bufferline.nvim to be installed.
 - Preserve a direct `runtimepath` installation path in addition to lazy.nvim.
+- Pin Neovim CI downloads to immutable release versions and reviewed SHA-256
+  digests; never execute a `latest` download.
 - Keep the supported-plugin list in the README aligned with the actual
   highlight groups.
 

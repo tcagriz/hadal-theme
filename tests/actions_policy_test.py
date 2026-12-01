@@ -7,6 +7,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+NEOVIM_WORKFLOW = ROOT / "neovim" / ".github" / "workflows" / "check.yml"
 WORKFLOWS = sorted(
     path
     for path in ROOT.rglob("*.yml")
@@ -56,6 +57,24 @@ DEPENDABOT = {
 
 
 class ActionsPolicyTest(unittest.TestCase):
+    def test_neovim_downloads_are_pinned_and_checksum_verified(self):
+        text = NEOVIM_WORKFLOW.read_text()
+        entries = re.findall(
+            r'- version: "([0-9]+\.[0-9]+\.[0-9]+)"\n'
+            r'\s+sha256: "([0-9a-f]{64})"',
+            text,
+        )
+
+        self.assertGreaterEqual(len(entries), 2)
+        self.assertIn("0.10.4", (version for version, _ in entries))
+        self.assertNotIn("/releases/latest/download/", text)
+        self.assertIn(
+            "releases/download/v${NEOVIM_VERSION}/nvim-linux-x86_64.tar.gz",
+            text,
+        )
+        self.assertIn("NEOVIM_SHA256: ${{ matrix.neovim.sha256 }}", text)
+        self.assertIn("sha256sum --check -", text)
+
     def test_every_workflow_action_is_an_approved_full_sha(self):
         refs = []
         for workflow in WORKFLOWS:
