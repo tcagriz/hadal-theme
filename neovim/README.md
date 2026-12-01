@@ -11,8 +11,10 @@ installation examples and Neovim plugin metadata.
 
 ## Requirements
 
-- Neovim
+- Neovim 0.10 or newer
 - A true-color terminal is recommended
+
+CI verifies Neovim 0.10.4 and the current stable release from clean checkouts.
 
 ## Install with lazy.nvim
 
@@ -28,6 +30,17 @@ installation examples and Neovim plugin metadata.
 ```
 
 Restart Neovim or run `:Lazy sync`, then the colorscheme will load automatically.
+
+## Development checks
+
+The clean-clone smoke test verifies the colorscheme, core highlight groups and
+optional lazy.nvim bufferline integration without installing plugins:
+
+```sh
+HADAL_ROOT="$PWD" nvim --headless -u NONE \
+  -c 'luafile tests/smoke.lua' \
+  -c 'qa'
+```
 
 ## Other installation methods
 

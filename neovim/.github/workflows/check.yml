@@ -1,0 +1,49 @@
+name: Check colorscheme
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        neovim:
+          - "stable"
+          - "0.10.4"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Neovim
+        run: |
+          if [ "${{ matrix.neovim }}" = stable ]; then
+            curl -fsSL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz \
+              -o /tmp/nvim.tar.gz
+          else
+            curl -fsSL \
+              "https://github.com/neovim/neovim/releases/download/v${{ matrix.neovim }}/nvim-linux-x86_64.tar.gz" \
+              -o /tmp/nvim.tar.gz
+          fi
+          mkdir -p /tmp/nvim
+          tar -xzf /tmp/nvim.tar.gz -C /tmp/nvim --strip-components=1
+          echo /tmp/nvim/bin >> "$GITHUB_PATH"
+      - name: Print Neovim version
+        run: nvim --version
+      - name: Load colorscheme from clean checkout
+        run: |
+          test ! -d pack
+          HADAL_ROOT="$PWD" nvim --headless -u NONE \
+            -c 'luafile tests/smoke.lua' \
+            -c 'qa'
+
+  package:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify matrix
+        run: test "${{ needs.test.result }}" = "success"

@@ -33,14 +33,8 @@
 When Neovim is available, run from the package root:
 
 ```sh
-nvim --headless -u NONE \
-  -c 'set runtimepath+=.' \
-  -c 'colorscheme hadal' \
-  -c 'lua assert(vim.g.colors_name == "hadal")' \
-  -c 'lua assert(vim.api.nvim_get_hl(0, { name = "Normal" }).bg ~= nil)' \
-  -c 'qa'
-nvim --headless -u NONE \
-  -c 'lua vim.opt.rtp:append(vim.fn.getcwd()); assert(type(dofile("lazy.lua")) == "table")' \
+HADAL_ROOT="$PWD" nvim --headless -u NONE \
+  -c 'luafile tests/smoke.lua' \
   -c 'qa'
 ```
 
