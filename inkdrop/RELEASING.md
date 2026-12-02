@@ -28,6 +28,7 @@ have merged.
    python3 scripts/release.py metadata --kind inkdrop --tag "v$version"
    python3 tests/publish_workflow_test.py
    npm ci
+   npm run check:publish
    npx generate-palette
    npm run check:coverage
    npm pack --dry-run
@@ -53,8 +54,10 @@ The tag triggers `.github/workflows/publish.yml`. The workflow:
 4. Requests the protected `production` approval.
 5. Downloads and verifies that release asset. If the same version is already in
    the Inkdrop registry, it compares file contents and exits successfully only
-   when they match. Otherwise it extracts that release tarball and publishes the
-   extracted package.
+   when they match.
+6. Otherwise uploads the exact release asset through the headless
+   `scripts/publish.mjs` client. The job retries bounded registry propagation and
+   requires a normalized package manifest match before reporting success.
 
 Watch the run and approve the `production` deployment:
 
@@ -70,6 +73,8 @@ different Inkdrop registry version.
 
 If the tag or version is wrong, do not mutate the existing tag. Fix the source
 change through a pull request, increment the package version and create a new
-tag. Local `ipm publish` remains a recovery-only path for a GitHub Actions
-outage; follow the rotation and credential instructions in the monorepo
-`CONTRIBUTING.md`. No package publication occurs from `workflow_dispatch`.
+tag. Do not treat a green upload command as proof of publication; the registry
+verification step must complete. Local `ipm publish` remains a recovery-only
+path for a GitHub Actions outage; follow the rotation and credential
+instructions in the monorepo `CONTRIBUTING.md`. No package publication occurs
+from `workflow_dispatch`.

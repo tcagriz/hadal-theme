@@ -376,9 +376,16 @@ def test_workflow_shape() -> None:
             if name != "publish"
         )
         assert "published != 'true'" in publish
-        assert "ipm-cli@1.0.6 publish" in publish
+        assert "ipm-cli" not in publish
+        assert "node scripts/publish.mjs" in publish
         assert "dist/publish/package" in publish
         assert "protected production environment" in publish
+        assert "Verify registry publication" in publish
+        assert publish.count("scripts/release.py inkdrop-status") == 2
+        assert "sleep 5" in publish
+        assert publish.index("node scripts/publish.mjs") < publish.index(
+            "Verify registry publication"
+        )
 
     assert PUBLISH.count("push:") == 1
     assert "pull_request:" not in PUBLISH

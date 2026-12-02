@@ -96,7 +96,9 @@ npx --yes @vscode/vsce@4.1.1 package --out /tmp/hadal-theme.vsix
 cd ../inkdrop
 python3 tests/publish_workflow_test.py
 npm ci
+npm run check:publish
 npx generate-palette
+npm run check:coverage
 npm pack --dry-run
 ```
 
