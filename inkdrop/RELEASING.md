@@ -55,9 +55,12 @@ The tag triggers `.github/workflows/publish.yml`. The workflow:
 5. Downloads and verifies that release asset. If the same version is already in
    the Inkdrop registry, it compares file contents and exits successfully only
    when they match.
-6. Otherwise uploads the exact release asset through the headless
-   `scripts/publish.mjs` client. The job retries bounded registry propagation and
-   requires a normalized package manifest match before reporting success.
+6. Otherwise converts the validated npm `package/` archive into the root-level
+   layout required by Inkdrop's registry, without changing its file contents, and
+   uploads that derived archive through the headless `scripts/publish.mjs`
+   client. The job retries bounded registry propagation and requires the
+   published normalized package manifest to match the original release asset
+   before reporting success.
 
 Watch the run and approve the `production` deployment:
 

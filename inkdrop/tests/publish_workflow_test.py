@@ -154,6 +154,26 @@ def test_archive_manifest() -> None:
             RELEASE.normalize_archive_members(second)
         )
 
+        registry = root / "registry.tgz"
+        assert RELEASE.prepare_inkdrop_artifact(first, registry) == registry
+        assert RELEASE.normalize_archive_members(registry) == (
+            RELEASE.normalize_archive_members(first)
+        )
+        with tarfile.open(registry, "r:gz") as package:
+            names = package.getnames()
+            assert "package.json" in names
+            assert all(not name.startswith("package/") for name in names)
+
+        try:
+            RELEASE.prepare_inkdrop_artifact(
+                second,
+                root / "invalid-registry.tgz",
+            )
+        except RELEASE.ReleaseError:
+            pass
+        else:
+            raise AssertionError("accepted a non-npm registry input layout")
+
         zipped = root / "extension.vsix"
         with zipfile.ZipFile(zipped, "w") as package:
             package.writestr("extension/package.json", '{"name":"hadal"}')
@@ -377,12 +397,17 @@ def test_workflow_shape() -> None:
         )
         assert "published != 'true'" in publish
         assert "ipm-cli" not in publish
+        assert "scripts/release.py prepare-inkdrop" in publish
+        assert "grep -Fx package.json > /dev/null" in publish
         assert "node scripts/publish.mjs" in publish
         assert "dist/publish/package" in publish
         assert "protected production environment" in publish
         assert "Verify registry publication" in publish
         assert publish.count("scripts/release.py inkdrop-status") == 2
         assert "sleep 5" in publish
+        assert publish.index("scripts/release.py prepare-inkdrop") < publish.index(
+            "node scripts/publish.mjs"
+        )
         assert publish.index("node scripts/publish.mjs") < publish.index(
             "Verify registry publication"
         )
