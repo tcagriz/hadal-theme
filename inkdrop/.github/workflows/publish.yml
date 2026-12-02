@@ -142,17 +142,25 @@ jobs:
             echo "::error::Set INKDROP_ACCESS_KEY_ID and INKDROP_SECRET_ACCESS_KEY as secrets on the protected production environment."
             exit 1
           fi
+      - name: Prepare registry package
+        if: steps.registry.outputs.published != 'true'
+        run: |
+          mkdir -p dist/publish dist/registry
+          tar -xzf "dist/${{ needs.validate.outputs.artifact }}" -C dist/publish
+          test -f dist/publish/package/package.json
+          python3 scripts/release.py prepare-inkdrop \
+            --artifact "dist/${{ needs.validate.outputs.artifact }}" \
+            --output "dist/registry/${{ needs.validate.outputs.artifact }}"
+          tar -tzf "dist/registry/${{ needs.validate.outputs.artifact }}" |
+            grep -Fx package.json > /dev/null
       - name: Publish package
         if: steps.registry.outputs.published != 'true'
         env:
           INKDROP_ACCESS_KEY_ID: ${{ secrets.INKDROP_ACCESS_KEY_ID }}
           INKDROP_SECRET_ACCESS_KEY: ${{ secrets.INKDROP_SECRET_ACCESS_KEY }}
         run: |
-          mkdir -p dist/publish
-          tar -xzf "dist/${{ needs.validate.outputs.artifact }}" -C dist/publish
-          test -f dist/publish/package/package.json
           node scripts/publish.mjs \
-            "dist/${{ needs.validate.outputs.artifact }}" \
+            "dist/registry/${{ needs.validate.outputs.artifact }}" \
             dist/publish/package/package.json
       - name: Verify registry publication
         if: steps.registry.outputs.published != 'true'

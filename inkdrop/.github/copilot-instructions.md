@@ -48,5 +48,6 @@ intentional UI or preview mappings change, then review the committed image.
 
 Before publishing, verify that the manifest version, changelog entry and
 release tag agree. Review generated files after `npx generate-palette` and do
-not commit unexpected output. Publish from the immutable release archive through
+not commit unexpected output. Convert the immutable npm archive with
+`scripts/release.py prepare-inkdrop` and upload the verified result through
 `scripts/publish.mjs`; do not reintroduce the interactive `ipm-cli` keyring flow.

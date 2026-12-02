@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5
+
+- Repack the validated release asset into Inkdrop's root-level registry archive
+  layout and require an exact normalized content match after upload.
+
 ## 0.1.4
 
 - Make Inkdrop registry publication fully headless and require post-upload

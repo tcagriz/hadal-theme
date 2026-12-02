@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -224,22 +225,39 @@ def ensure_release(
         return sha256(existing)
 
 
+def archive_member_name(archive: Path, name: str) -> str | None:
+    while name.startswith("./"):
+        name = name[2:]
+    if not name or name == ".":
+        return None
+    if name.startswith("/") or ".." in Path(name).parts:
+        raise ReleaseError(f"unsafe archive member in {archive.name}: {name}")
+    return name
+
+
+def normalized_archive_entries(
+    archive: Path, package: tarfile.TarFile
+) -> tuple[list[tuple[tarfile.TarInfo, str]], bool]:
+    entries = []
+    for member in package.getmembers():
+        name = archive_member_name(archive, member.name)
+        if name is not None:
+            entries.append((member, name))
+
+    names = [
+        name
+        for member, name in entries
+        if member.isfile() or member.issym() or member.islnk()
+    ]
+    return entries, bool(names) and all(
+        name.startswith("package/") for name in names
+    )
+
+
 def normalize_archive_members(archive: Path) -> list[tuple[str, str, str]]:
     members: list[tuple[str, str, str]] = []
     with tarfile.open(archive, "r:gz") as package:
-        entries = []
-        for member in package.getmembers():
-            name = member.name
-            while name.startswith("./"):
-                name = name[2:]
-            if not name or name == "." or name.startswith("/") or ".." in Path(name).parts:
-                if not name or name == ".":
-                    continue
-                raise ReleaseError(f"unsafe archive member in {archive.name}: {member.name}")
-            entries.append((member, name))
-
-        names = [name for member, name in entries if member.isfile() or member.issym() or member.islnk()]
-        strip_package = bool(names) and all(name.startswith("package/") for name in names)
+        entries, strip_package = normalized_archive_entries(archive, package)
 
         for member, name in entries:
             relative = name[len("package/") :] if strip_package else name
@@ -263,6 +281,69 @@ def normalize_archive_members(archive: Path) -> list[tuple[str, str, str]]:
                     )
                 )
     return sorted(members)
+
+
+def prepare_inkdrop_artifact(artifact: Path, output: Path) -> Path:
+    if artifact.suffix != ".tgz":
+        raise ReleaseError(f"expected a .tgz Inkdrop artifact, got {artifact.name}")
+    if artifact.resolve() == output.resolve():
+        raise ReleaseError("registry artifact output must differ from the release artifact")
+
+    expected = normalize_archive_members(artifact)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        prefix=f".{output.name}.",
+        suffix=".tmp",
+        dir=output.parent,
+        delete=False,
+    ) as temporary:
+        temporary_path = Path(temporary.name)
+
+    try:
+        with tarfile.open(artifact, "r:gz") as source:
+            entries, strip_package = normalized_archive_entries(artifact, source)
+            if not strip_package:
+                raise ReleaseError(
+                    f"expected npm package/ archive layout in {artifact.name}"
+                )
+            for member, name in entries:
+                if not name.startswith("package/") and not (
+                    member.isdir() and name == "package"
+                ):
+                    raise ReleaseError(
+                        f"unexpected archive member outside package/: {member.name}"
+                    )
+                if member.issym() or member.islnk():
+                    raise ReleaseError(
+                        f"registry artifact cannot contain links: {member.name}"
+                    )
+                if not member.isfile() and not member.isdir():
+                    raise ReleaseError(
+                        f"unsupported archive member type: {member.name}"
+                    )
+
+            with tarfile.open(temporary_path, "w:gz") as registry:
+                for member, name in entries:
+                    relative = name[len("package/") :]
+                    if not relative:
+                        continue
+                    normalized = copy.copy(member)
+                    normalized.name = relative
+                    stream = source.extractfile(member) if member.isfile() else None
+                    registry.addfile(normalized, stream)
+
+        actual = normalize_archive_members(temporary_path)
+        if actual != expected:
+            raise ReleaseError(
+                "registry archive contents differ from the release artifact"
+            )
+        if not any(path == "package.json" for path, _, _ in actual):
+            raise ReleaseError("registry archive is missing root package.json")
+        temporary_path.replace(output)
+    except Exception:
+        temporary_path.unlink(missing_ok=True)
+        raise
+    return output
 
 
 def normalize_zip_members(archive: Path) -> list[tuple[str, str, str]]:
@@ -456,6 +537,15 @@ def command_inkdrop_status(args: argparse.Namespace) -> None:
         print(value)
 
 
+def command_prepare_inkdrop(args: argparse.Namespace) -> None:
+    print(
+        prepare_inkdrop_artifact(
+            args.artifact.resolve(),
+            args.output.resolve(),
+        )
+    )
+
+
 def command_marketplace_status(args: argparse.Namespace) -> None:
     published = compare_marketplace(args.identifier, args.version, args.sha256)
     value = "true" if published else "false"
@@ -505,6 +595,11 @@ def parser() -> argparse.ArgumentParser:
     registry.add_argument("--artifact", type=Path, required=True)
     registry.add_argument("--github-output")
     registry.set_defaults(func=command_inkdrop_status)
+
+    prepare_inkdrop = commands.add_parser("prepare-inkdrop")
+    prepare_inkdrop.add_argument("--artifact", type=Path, required=True)
+    prepare_inkdrop.add_argument("--output", type=Path, required=True)
+    prepare_inkdrop.set_defaults(func=command_prepare_inkdrop)
 
     marketplace = commands.add_parser("marketplace-status")
     marketplace.add_argument("--identifier", required=True)

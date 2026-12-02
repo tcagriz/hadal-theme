@@ -202,9 +202,10 @@ Do not commit access tokens or other credentials.
 - **Inkdrop:** follow [`inkdrop/RELEASING.md`](inkdrop/RELEASING.md). Run
   `npm run check:publish`, `npx generate-palette` and `npm run check:coverage`,
   then build one release tarball before the protected `production` approval.
-  The publish job uploads that immutable tarball headlessly, then retries a
-  registry check and exits successfully only when the published file manifest
-  is identical.
+  The publish job safely repacks that immutable tarball into Inkdrop's
+  root-level registry layout, uploads it headlessly, then retries a registry
+  check and exits successfully only when the published file manifest is
+  identical to the original release asset.
 
   `INKDROP_ACCESS_KEY_ID` and `INKDROP_SECRET_ACCESS_KEY` must exist only as
   `production` environment secrets in `hadal-inkdrop`. Do not store them as
