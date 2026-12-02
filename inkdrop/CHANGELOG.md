@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3
+
+- Map Inkdrop notebook labels and newer Mermaid Event Modeling, Wardley and
+  Cynefin surfaces to the shared Hadal palette.
+- Add a reproducible visual fixture, preview image and regression coverage for
+  the newly exposed Inkdrop tokens.
+
 ## 0.1.2
 
 - Refresh the registry README with installation, requirements, update, support and

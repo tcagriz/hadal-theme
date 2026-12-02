@@ -3,6 +3,8 @@
 Dark theme for Inkdrop 6, based on the VS Code Abyss color theme. It themes the app
 UI, Markdown editor and preview as one package.
 
+![Hadal for Inkdrop showing notebook and Mermaid palette coverage](assets/inkdrop-preview.webp)
+
 ## Install
 
 Search for **Hadal** in Inkdrop's Plugins view, or install it with the Inkdrop
@@ -27,6 +29,22 @@ does not appear immediately.
 ipm update hadal
 ipm uninstall hadal
 ```
+
+## Development preview
+
+The visual fixture covers notebook labels and Event Modeling, Wardley and Cynefin
+Mermaid surfaces introduced by the current Inkdrop CSS palette:
+
+```sh
+npm ci
+npx generate-palette
+npm run check:coverage
+npm run capture-preview
+```
+
+`capture-preview` regenerates `assets/inkdrop-preview.webp` from
+`fixtures/palette-coverage.html` without external services. Review and commit the
+image only when an intended Inkdrop visual change affects it.
 
 ## Support and source
 

@@ -37,9 +37,13 @@ Run from the package root:
 python3 tests/publish_workflow_test.py
 npm ci
 npx generate-palette
+npm run check:coverage
 python3 -m json.tool package.json > /dev/null
 npm pack --dry-run
 ```
+
+Regenerate `assets/inkdrop-preview.webp` with `npm run capture-preview` when
+intentional UI or preview mappings change, then review the committed image.
 
 Before publishing, verify that the manifest version, changelog entry and
 release tag agree. Review generated files after `npx generate-palette` and do

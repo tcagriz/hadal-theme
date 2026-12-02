@@ -46,6 +46,8 @@ jobs:
         run: npm ci
       - name: Generate palette
         run: npx generate-palette
+      - name: Verify theme coverage
+        run: npm run check:coverage
       - name: Validate package without registry credentials
         run: |
           mkdir -p dist
