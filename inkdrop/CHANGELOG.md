@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6
+
+- Align Inkdrop UI, editor and preview fallbacks with the current unified-theme
+  guide, including dark tags, task progress, acrylic surfaces and syntax tokens.
+- Produce a registry archive that remains installable after Inkdrop's
+  strip-one package extraction.
+
 ## 0.1.5
 
 - Repack the validated release asset into Inkdrop's root-level registry archive

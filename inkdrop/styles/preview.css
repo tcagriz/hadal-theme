@@ -24,6 +24,13 @@
     --mde-preview-table-row-background-color: var(--hadal-bg);
     --mde-preview-table-row-stripe-background-color: var(--hadal-ui-line);
     --mde-preview-image-background-color: var(--hadal-ui-line);
+    --mde-preview-footnote-highlight-border-color: var(--hadal-ui-accent);
+    --mde-preview-codeblock-border-color: var(--hadal-ui-border);
+    --mde-preview-metadata-section-background-color: color-mix(
+      in srgb,
+      var(--hadal-ui-line) 72%,
+      transparent
+    );
 
     --mde-preview-inline-mark-text-color: var(--hadal-syn-rosewater);
     --mde-preview-inline-mark-background-color: var(--hadal-tint-error-bg);

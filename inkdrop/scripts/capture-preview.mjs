@@ -13,6 +13,15 @@ const checkOnly = process.argv.includes("--check");
 
 const requiredTokens = [
   "--note-list-view-item-notebook-color",
+  "--page-background",
+  "--tag-dark-red-text-color",
+  "--tag-dark-green-background-color",
+  "--tag-dark-blue-active-border-color",
+  "--task-progress-view-background-color",
+  "--task-progress-view-completed-color",
+  "--task-icon-completed",
+  "--syntax-name-standard-color",
+  "--mde-preview-codeblock-border-color",
   "--mermaid-node-shadow",
   "--mermaid-em-processor-background-color",
   "--mermaid-em-processor-border-color",
@@ -49,6 +58,7 @@ async function inspectFixture(page) {
     return {
       notebookLabels: document.querySelectorAll("[data-notebook-label]").length,
       probes,
+      acrylic: document.body.classList.contains("acrylic-window"),
       ready: document.querySelector("[data-fixture-ready]") !== null,
       tokenValues,
     };
@@ -73,7 +83,7 @@ async function main() {
     await page.evaluate(() => document.fonts.ready);
 
     const fixture = await inspectFixture(page);
-    if (!fixture.ready || fixture.notebookLabels < 2) {
+    if (!fixture.ready || !fixture.acrylic || fixture.notebookLabels < 2) {
       throw new Error("Inkdrop preview fixture did not render completely");
     }
 

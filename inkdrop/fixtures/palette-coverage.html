@@ -15,10 +15,11 @@
     />
     <link rel="stylesheet" href="../styles/palette.css" />
     <link rel="stylesheet" href="../styles/ui.css" />
+    <link rel="stylesheet" href="../styles/syntax.css" />
     <link rel="stylesheet" href="../styles/preview.css" />
     <link rel="stylesheet" href="./palette-coverage.css" />
   </head>
-  <body class="dark-mode">
+  <body class="dark-mode acrylic-window">
     <main class="fixture-shell" data-fixture-ready>
       <aside class="notebook-sidebar">
         <div class="window-title">
@@ -45,6 +46,45 @@
           <span class="note-notebook" data-notebook-label>Hadal</span>
           <time>3 days ago</time>
         </article>
+
+        <div class="sidebar-label">TAGS</div>
+        <div class="tag-cloud">
+          <span
+            class="theme-tag red"
+            data-palette-probe="tag-red"
+          >bug</span>
+          <span
+            class="theme-tag yellow"
+            data-palette-probe="tag-yellow"
+          >release</span>
+          <span
+            class="theme-tag green"
+          >verified</span>
+          <span
+            class="theme-tag blue"
+            data-palette-probe="tag-blue"
+          >inkdrop</span>
+          <span
+            class="theme-tag violet"
+            data-palette-probe="tag-violet"
+          >theme</span>
+          <span class="theme-tag pink">visual</span>
+        </div>
+
+        <div class="task-progress-card" data-palette-probe="task-progress">
+          <div class="task-progress-heading">
+            <span>Release coverage</span>
+            <strong>8 / 10</strong>
+          </div>
+          <div class="task-progress-track">
+            <span></span>
+          </div>
+        </div>
+
+        <pre class="editor-sample"><code><span class="syntax-keyword">const</span> <span class="syntax-name">theme</span> = {
+  <span class="syntax-property">appearance</span>: <span class="syntax-string">"dark"</span>,
+  <span class="syntax-property">tokens</span>: <span class="syntax-number">1654</span>
+};</code></pre>
 
         <div class="sidebar-footer">
           <span class="sync-dot"></span>

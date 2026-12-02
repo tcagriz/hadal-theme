@@ -161,8 +161,24 @@ def test_archive_manifest() -> None:
         )
         with tarfile.open(registry, "r:gz") as package:
             names = package.getnames()
-            assert "package.json" in names
-            assert all(not name.startswith("package/") for name in names)
+            assert "./package.json" in names
+            assert all(name.startswith("./") for name in names)
+
+        extracted = root / "installed"
+        extracted.mkdir()
+        subprocess.run(
+            [
+                "tar",
+                "-xzf",
+                str(registry),
+                "-C",
+                str(extracted),
+                "--strip-components=1",
+            ],
+            check=True,
+        )
+        assert extracted.joinpath("package.json").is_file()
+        assert extracted.joinpath("styles", "ui.css").is_file()
 
         try:
             RELEASE.prepare_inkdrop_artifact(
@@ -398,7 +414,7 @@ def test_workflow_shape() -> None:
         assert "published != 'true'" in publish
         assert "ipm-cli" not in publish
         assert "scripts/release.py prepare-inkdrop" in publish
-        assert "grep -Fx package.json > /dev/null" in publish
+        assert "grep -Fx ./package.json > /dev/null" in publish
         assert "node scripts/publish.mjs" in publish
         assert "dist/publish/package" in publish
         assert "protected production environment" in publish

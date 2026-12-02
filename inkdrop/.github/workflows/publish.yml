@@ -152,7 +152,7 @@ jobs:
             --artifact "dist/${{ needs.validate.outputs.artifact }}" \
             --output "dist/registry/${{ needs.validate.outputs.artifact }}"
           tar -tzf "dist/registry/${{ needs.validate.outputs.artifact }}" |
-            grep -Fx package.json > /dev/null
+            grep -Fx ./package.json > /dev/null
       - name: Publish package
         if: steps.registry.outputs.published != 'true'
         env:

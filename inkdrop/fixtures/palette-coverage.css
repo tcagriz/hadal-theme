@@ -107,6 +107,126 @@ body {
   font-size: 11px;
 }
 
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 2px 28px 20px;
+}
+
+.theme-tag {
+  padding: 5px 9px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.theme-tag.red {
+  border-color: var(--tag-dark-red-border-color);
+  background: var(--tag-dark-red-background-color);
+  color: var(--tag-dark-red-text-color);
+}
+
+.theme-tag.yellow {
+  border-color: var(--tag-dark-yellow-border-color);
+  background: var(--tag-dark-yellow-background-color);
+  color: var(--tag-dark-yellow-text-color);
+}
+
+.theme-tag.green {
+  border-color: var(--tag-dark-green-border-color);
+  background: var(--tag-dark-green-background-color);
+  color: var(--tag-dark-green-text-color);
+}
+
+.theme-tag.blue {
+  border-color: var(--tag-dark-blue-border-color);
+  background: var(--tag-dark-blue-background-color);
+  color: var(--tag-dark-blue-text-color);
+}
+
+.theme-tag.violet {
+  border-color: var(--tag-dark-violet-border-color);
+  background: var(--tag-dark-violet-background-color);
+  color: var(--tag-dark-violet-text-color);
+}
+
+.theme-tag.pink {
+  border-color: var(--tag-dark-pink-border-color);
+  background: var(--tag-dark-pink-background-color);
+  color: var(--tag-dark-pink-text-color);
+}
+
+.task-progress-card {
+  margin: 0 28px 20px;
+  padding: 13px 14px;
+  border: 1px solid var(--task-progress-view-border-color);
+  border-radius: 10px;
+  background: var(--task-progress-view-background-color);
+  color: var(--task-progress-view-foreground-color);
+}
+
+.task-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.task-progress-heading strong {
+  color: var(--task-progress-view-completed-color);
+}
+
+.task-progress-track {
+  height: 5px;
+  margin-top: 11px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hadal-ui-dim) 20%, transparent);
+}
+
+.task-progress-track span {
+  display: block;
+  width: 80%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--task-progress-view-completed-color);
+}
+
+.editor-sample {
+  margin: 0 28px 20px;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid var(--editor-tooltip-border-color);
+  border-radius: 10px;
+  background: var(--editor-background-color);
+  color: var(--editor-foreground-color);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.syntax-keyword {
+  color: var(--syntax-keyword-color);
+}
+
+.syntax-name {
+  color: var(--syntax-name-function-color);
+}
+
+.syntax-property {
+  color: var(--syntax-property-name-color);
+}
+
+.syntax-string {
+  color: var(--syntax-string-color);
+}
+
+.syntax-number {
+  color: var(--syntax-number-color);
+}
+
 .sidebar-footer {
   display: flex;
   align-items: center;
