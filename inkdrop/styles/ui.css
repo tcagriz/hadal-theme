@@ -105,6 +105,7 @@
     --note-list-view-item-header-color: var(--hadal-syn-fg-bright);
     --note-list-view-item-separator-border: 1px solid var(--hadal-ui-border);
     --note-list-view-item-date-color: var(--hadal-ui-dim);
+    --note-list-view-item-notebook-color: var(--hadal-ui-dim);
     --note-list-view-item-selected-background: var(--hadal-ui-hover);
     --note-list-view-item-active-background: var(--hadal-ui-active);
     --note-search-bar-input-background: var(--hadal-ui-input);

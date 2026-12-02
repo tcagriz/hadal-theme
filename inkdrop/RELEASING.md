@@ -29,6 +29,7 @@ have merged.
    python3 tests/publish_workflow_test.py
    npm ci
    npx generate-palette
+   npm run check:coverage
    npm pack --dry-run
    ```
 

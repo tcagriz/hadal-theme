@@ -200,10 +200,10 @@ Do not commit access tokens or other credentials.
   existing version; VSCE's `--skip-duplicate` closes only a concurrent-publish
   race.
 - **Inkdrop:** follow [`inkdrop/RELEASING.md`](inkdrop/RELEASING.md). Run
-  `npx generate-palette`, then build one release tarball before the protected
-  `production` approval. The publish job uses that immutable tarball, checks the
-  registry for the same version and exits successfully only when the published
-  file manifest is identical.
+  `npx generate-palette` and `npm run check:coverage`, then build one release
+  tarball before the protected `production` approval. The publish job uses that
+  immutable tarball, checks the registry for the same version and exits
+  successfully only when the published file manifest is identical.
 
   `INKDROP_ACCESS_KEY_ID` and `INKDROP_SECRET_ACCESS_KEY` must exist only as
   `production` environment secrets in `hadal-inkdrop`. Do not store them as

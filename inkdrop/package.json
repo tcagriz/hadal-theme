@@ -1,6 +1,6 @@
 {
   "name": "hadal",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": "tcagriz",
   "description": "Hadal dark theme for Inkdrop, based on the VS Code Abyss color theme",
   "keywords": [
@@ -21,7 +21,9 @@
   },
   "type": "module",
   "scripts": {
-    "prepublishOnly": "generate-palette"
+    "prepublishOnly": "generate-palette",
+    "capture-preview": "node scripts/capture-preview.mjs",
+    "check:coverage": "python3 tests/theme_coverage_test.py && node scripts/capture-preview.mjs --check"
   },
   "devDependencies": {
     "@inkdropapp/theme-dev-helpers": "^0.7.2"
@@ -39,6 +41,7 @@
   "themeAppearance": "dark",
   "files": [
     "CHANGELOG.md",
+    "assets",
     "styles",
     "palette.json"
   ]

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hadal Inkdrop palette coverage</title>
+    <link rel="stylesheet" href="../node_modules/@inkdropapp/css/reset.css" />
+    <link rel="stylesheet" href="../node_modules/@inkdropapp/css/tokens.css" />
+    <link rel="stylesheet" href="../node_modules/@inkdropapp/css/ui.css" />
+    <link rel="stylesheet" href="../node_modules/@inkdropapp/css/markdown.css" />
+    <link rel="stylesheet" href="../node_modules/@inkdropapp/css/mermaid.css" />
+    <link
+      rel="stylesheet"
+      href="../node_modules/@inkdropapp/base-ui-theme/styles/theme.css"
+    />
+    <link rel="stylesheet" href="../styles/palette.css" />
+    <link rel="stylesheet" href="../styles/ui.css" />
+    <link rel="stylesheet" href="../styles/preview.css" />
+    <link rel="stylesheet" href="./palette-coverage.css" />
+  </head>
+  <body class="dark-mode">
+    <main class="fixture-shell" data-fixture-ready>
+      <aside class="notebook-sidebar">
+        <div class="window-title">
+          <span class="brand-mark">H</span>
+          <div>
+            <strong>Hadal</strong>
+            <span>Inkdrop dark theme</span>
+          </div>
+        </div>
+
+        <div class="sidebar-label">NOTES</div>
+        <article class="note-list-item selected">
+          <span class="note-title">Palette coverage</span>
+          <span class="note-notebook" data-notebook-label>Theme development</span>
+          <time>Today</time>
+        </article>
+        <article class="note-list-item">
+          <span class="note-title">Mermaid surfaces</span>
+          <span class="note-notebook" data-notebook-label>Reference</span>
+          <time>Yesterday</time>
+        </article>
+        <article class="note-list-item">
+          <span class="note-title">Release checklist</span>
+          <span class="note-notebook" data-notebook-label>Hadal</span>
+          <time>3 days ago</time>
+        </article>
+
+        <div class="sidebar-footer">
+          <span class="sync-dot"></span>
+          All changes synced
+        </div>
+      </aside>
+
+      <section class="preview-pane">
+        <header class="preview-toolbar">
+          <div>
+            <span class="eyebrow">INKDROP 6</span>
+            <h1>Deep-water palette coverage</h1>
+            <p>Notebook metadata and newer Mermaid diagram families.</p>
+          </div>
+          <div class="theme-chip">dark / hadal</div>
+        </header>
+
+        <div class="diagram-grid">
+          <article class="diagram-card event-card">
+            <header>
+              <span class="diagram-kicker">EVENT MODELING</span>
+              <h2>Release flow</h2>
+            </header>
+            <div class="event-swimlane">
+              <div
+                id="event-command"
+                class="event-note command"
+                data-palette-probe="em-command"
+              >
+                <small>COMMAND</small>
+                Publish Hadal
+              </div>
+              <span class="flow-line"></span>
+              <div
+                id="event-event"
+                class="event-note event"
+                data-palette-probe="em-event"
+              >
+                <small>EVENT</small>
+                Theme published
+              </div>
+              <span class="flow-line"></span>
+              <div
+                id="event-processor"
+                class="event-note processor"
+                data-palette-probe="em-processor"
+              >
+                <small>PROCESSOR</small>
+                Package index
+              </div>
+              <span class="flow-line"></span>
+              <div
+                id="event-read-model"
+                class="event-note read-model"
+                data-palette-probe="em-read-model"
+              >
+                <small>READ MODEL</small>
+                Catalog entry
+              </div>
+            </div>
+          </article>
+
+          <article class="diagram-card wardley-card">
+            <header>
+              <span class="diagram-kicker">WARDLEY MAP</span>
+              <h2>Theme delivery</h2>
+            </header>
+            <svg
+              class="wardley-map"
+              viewBox="0 0 620 250"
+              role="img"
+              aria-label="Wardley map from palette to registry release"
+            >
+              <g class="wardley-grid">
+                <line x1="42" y1="218" x2="594" y2="218" />
+                <line x1="42" y1="18" x2="42" y2="218" />
+                <line x1="180" y1="18" x2="180" y2="218" />
+                <line x1="320" y1="18" x2="320" y2="218" />
+                <line x1="458" y1="18" x2="458" y2="218" />
+              </g>
+              <g class="wardley-links">
+                <path d="M 118 176 C 202 142, 236 136, 292 112" />
+                <path d="M 292 112 C 380 88, 430 74, 518 44" />
+              </g>
+              <g class="wardley-component">
+                <circle cx="118" cy="176" r="24" />
+                <text x="118" y="180">Palette</text>
+              </g>
+              <g class="wardley-component">
+                <circle cx="292" cy="112" r="28" />
+                <text x="292" y="116">Theme</text>
+              </g>
+              <g class="wardley-component">
+                <circle cx="518" cy="44" r="30" />
+                <text x="518" y="48">Registry</text>
+              </g>
+              <circle
+                class="wardley-evolution"
+                data-palette-probe="wardley-evolution"
+                cx="518"
+                cy="44"
+                r="7"
+              />
+            </svg>
+          </article>
+
+          <article class="diagram-card cynefin-card">
+            <header>
+              <span class="diagram-kicker">CYNEFIN</span>
+              <h2>Theme decisions</h2>
+            </header>
+            <div class="cynefin-grid">
+              <div
+                class="cynefin-domain complex"
+                data-palette-probe="cynefin-complex"
+              >
+                <strong>Complex</strong>
+                <span>Probe visual intent</span>
+              </div>
+              <div
+                class="cynefin-domain complicated"
+                data-palette-probe="cynefin-complicated"
+              >
+                <strong>Complicated</strong>
+                <span>Map role coverage</span>
+              </div>
+              <div
+                class="cynefin-domain chaotic"
+                data-palette-probe="cynefin-chaotic"
+              >
+                <strong>Chaotic</strong>
+                <span>Contain regressions</span>
+              </div>
+              <div
+                class="cynefin-domain clear"
+                data-palette-probe="cynefin-clear"
+              >
+                <strong>Clear</strong>
+                <span>Ship tested patch</span>
+              </div>
+              <div
+                class="cynefin-domain confusion"
+                data-palette-probe="cynefin-confusion"
+              >
+                <strong>Confusion</strong>
+                <span>Investigate</span>
+              </div>
+              <div class="cynefin-axis"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

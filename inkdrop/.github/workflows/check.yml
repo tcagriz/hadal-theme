@@ -22,5 +22,7 @@ jobs:
         run: npm ci
       - name: Generate preview palette
         run: npx generate-palette
+      - name: Verify theme coverage
+        run: npm run check:coverage
       - name: Validate package
         run: npm pack --dry-run
