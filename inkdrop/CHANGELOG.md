@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- Make Inkdrop registry publication fully headless and require post-upload
+  verification against the immutable GitHub release artifact.
+
 ## 0.1.3
 
 - Map Inkdrop notebook labels and newer Mermaid Event Modeling, Wardley and
