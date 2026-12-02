@@ -2,7 +2,15 @@
   /* Hadal UI overrides. Colors come only from palette.css (--hadal-*). */
   :root {
     --primary-color: var(--hadal-ui-accent);
+    --primary-color-hover: color-mix(in srgb, var(--hadal-ui-accent) 82%, var(--hadal-syn-fg-bright));
+    --primary-color-focus: color-mix(in srgb, var(--hadal-ui-accent) 82%, var(--hadal-syn-fg-bright));
+    --primary-color-down: color-mix(in srgb, var(--hadal-ui-accent) 72%, var(--hadal-bg));
+    --primary-color-active: color-mix(in srgb, var(--hadal-ui-accent) 72%, var(--hadal-bg));
     --secondary-color: var(--hadal-fg);
+    --secondary-color-hover: var(--hadal-syn-fg-bright);
+    --secondary-color-focus: var(--hadal-syn-fg-bright);
+    --secondary-color-down: var(--hadal-ui-dim);
+    --secondary-color-active: var(--hadal-ui-dim);
     --light-primary-color: var(--hadal-syn-fg-bright);
     --light-secondary-color: var(--hadal-ui-dim);
 
@@ -10,6 +18,13 @@
     --input-color: var(--hadal-fg);
     --input-placeholder-color: var(--hadal-ui-comment);
     --input-placeholder-focus-color: var(--hadal-ui-dim);
+    --input-placeholder-error-color: var(--hadal-syn-error);
+    --input-placeholder-error-focus-color: var(--hadal-syn-rosewater);
+    --input-error-placeholder-color: color-mix(in srgb, var(--hadal-syn-error) 45%, transparent);
+    --input-error-placeholder-focus-color: color-mix(in srgb, var(--hadal-syn-error) 65%, transparent);
+    --input-error-background-color: var(--hadal-tint-error-bg);
+    --input-error-border-color: color-mix(in srgb, var(--hadal-syn-error) 70%, transparent);
+    --input-error-color: var(--hadal-syn-fg-bright);
 
     --focused-form-border-color: var(--hadal-ui-accent);
     --focused-form-muted-border-color: var(--hadal-ui-focus);
@@ -41,7 +56,39 @@
     --grey: var(--hadal-ui-dim);
 
     --positive-color: var(--hadal-syn-string);
+    --positive-color-hover: color-mix(in srgb, var(--hadal-syn-string) 82%, var(--hadal-syn-fg-bright));
+    --positive-color-focus: color-mix(in srgb, var(--hadal-syn-string) 82%, var(--hadal-syn-fg-bright));
+    --positive-color-down: color-mix(in srgb, var(--hadal-syn-string) 72%, var(--hadal-bg));
+    --positive-color-active: color-mix(in srgb, var(--hadal-syn-string) 72%, var(--hadal-bg));
+    --positive-background-color: var(--hadal-tint-hint-bg);
+    --positive-border-color: color-mix(in srgb, var(--hadal-syn-string) 70%, transparent);
+    --positive-header-color: var(--hadal-syn-string);
+    --positive-text-color: var(--hadal-syn-fg-bright);
     --negative-color: var(--hadal-syn-error);
+    --negative-color-hover: color-mix(in srgb, var(--hadal-syn-error) 82%, var(--hadal-syn-rosewater));
+    --negative-color-focus: color-mix(in srgb, var(--hadal-syn-error) 82%, var(--hadal-syn-rosewater));
+    --negative-color-down: color-mix(in srgb, var(--hadal-syn-error) 72%, var(--hadal-bg));
+    --negative-color-active: color-mix(in srgb, var(--hadal-syn-error) 72%, var(--hadal-bg));
+    --negative-background-color: var(--hadal-tint-error-bg);
+    --negative-border-color: color-mix(in srgb, var(--hadal-syn-error) 70%, transparent);
+    --negative-header-color: var(--hadal-syn-error);
+    --negative-text-color: var(--hadal-syn-rosewater);
+    --info-background-color: var(--hadal-tint-info-bg);
+    --info-border-color: color-mix(in srgb, var(--hadal-ui-accent) 70%, transparent);
+    --info-header-color: var(--hadal-ui-accent);
+    --info-text-color: var(--hadal-syn-fg-bright);
+    --warning-background-color: var(--hadal-tint-warn-bg);
+    --warning-border-color: color-mix(in srgb, var(--hadal-syn-orange) 70%, transparent);
+    --warning-header-color: var(--hadal-syn-func);
+    --warning-text-color: var(--hadal-syn-rosewater);
+    --success-background-color: var(--hadal-tint-hint-bg);
+    --success-border-color: color-mix(in srgb, var(--hadal-syn-string) 70%, transparent);
+    --success-header-color: var(--hadal-syn-string);
+    --success-text-color: var(--hadal-syn-fg-bright);
+    --error-background-color: var(--hadal-tint-error-bg);
+    --error-border-color: color-mix(in srgb, var(--hadal-syn-error) 70%, transparent);
+    --error-header-color: var(--hadal-syn-error);
+    --error-text-color: var(--hadal-syn-rosewater);
     --info-color: var(--hadal-ui-accent);
     --warning-color: var(--hadal-syn-func);
 
@@ -66,6 +113,26 @@
     --button-down-background-color: var(--hadal-ui-active);
     --button-active-background-color: var(--hadal-ui-active);
     --basic-button-hover-background: var(--hadal-ui-hover);
+    --primary-button-text-color: var(--hadal-bg);
+    --primary-button-hover-background-color: var(--primary-color-hover);
+    --primary-button-focus-background-color: var(--primary-color-focus);
+    --primary-button-down-background-color: var(--primary-color-down);
+    --primary-button-active-background-color: var(--primary-color-active);
+    --secondary-button-text-color: var(--hadal-bg);
+    --secondary-button-hover-background-color: var(--secondary-color-hover);
+    --secondary-button-focus-background-color: var(--secondary-color-focus);
+    --secondary-button-down-background-color: var(--secondary-color-down);
+    --secondary-button-active-background-color: var(--secondary-color-active);
+    --positive-button-text-color: var(--hadal-bg);
+    --positive-button-hover-background-color: var(--positive-color-hover);
+    --positive-button-focus-background-color: var(--positive-color-focus);
+    --positive-button-down-background-color: var(--positive-color-down);
+    --positive-button-active-background-color: var(--positive-color-active);
+    --negative-button-text-color: var(--hadal-syn-fg-bright);
+    --negative-button-hover-background-color: var(--negative-color-hover);
+    --negative-button-focus-background-color: var(--negative-color-focus);
+    --negative-button-down-background-color: var(--negative-color-down);
+    --negative-button-active-background-color: var(--negative-color-active);
 
     --kbd-background: var(--hadal-ui-raised);
     --mark-background-color: color-mix(in srgb, var(--hadal-syn-func) 22%, transparent);
@@ -80,6 +147,15 @@
 
     --form-select-background: var(--hadal-ui-input);
     --form-prompt-background: var(--hadal-ui-raised);
+    --form-prompt-border-color: var(--hadal-syn-error);
+    --form-prompt-border: 1px solid var(--hadal-syn-error);
+    --form-prompt-text-color: var(--hadal-syn-fg-bright);
+    --form-error-color: var(--hadal-syn-fg-bright);
+    --form-error-border-color: var(--hadal-syn-error);
+    --form-error-background: var(--hadal-tint-error-bg);
+    --form-error-focus-color: var(--hadal-syn-fg-bright);
+    --form-error-focus-border-color: var(--hadal-syn-error);
+    --form-error-focus-background: var(--hadal-tint-error-bg);
 
     --menu-background: var(--hadal-ui-popover);
     --vertical-menu-background: var(--hadal-ui-side);
@@ -100,6 +176,7 @@
     --sidebar-sync-status-view-border-top: 1px solid var(--hadal-ui-border);
 
     --note-list-bar-background: var(--hadal-ui-canvas);
+    --note-list-bar-pinned-section-header-background: var(--hadal-ui-side);
     --note-list-bar-border-right: 1px solid var(--hadal-ui-border);
     --note-list-bar-section-header-background: var(--hadal-ui-popover);
     --note-list-view-item-header-color: var(--hadal-syn-fg-bright);
@@ -116,11 +193,166 @@
 
     --notification-item-background: var(--hadal-ui-popover);
     --preferences-sidebar-background: var(--hadal-ui-side);
+    --preferences-sidebar-item-active-background: var(--hadal-ui-active);
     --preferences-view-background: var(--hadal-bg);
+    --sidebar-menu-item-inactive-background: var(--hadal-ui-line);
+    --sidebar-menu-item-active-background: var(--hadal-ui-hover);
+    --sidebar-scrollbar-track-background: color-mix(in srgb, var(--hadal-syn-fg-bright) 2%, transparent);
+    --sidebar-scrollbar-thumb-background: color-mix(in srgb, var(--hadal-syn-fg-bright) 20%, transparent);
+    --scrollbar-track-background: color-mix(in srgb, var(--hadal-syn-fg-bright) 2%, transparent);
+    --scrollbar-thumb-background: color-mix(in srgb, var(--hadal-syn-fg-bright) 20%, transparent);
+
+    --tag-dark-default-border-color: color-mix(in srgb, var(--hadal-ui-dim) 32%, transparent);
+    --tag-dark-default-background-color: color-mix(in srgb, var(--hadal-ui-dim) 12%, transparent);
+    --tag-dark-default-text-color: var(--hadal-ui-dim);
+    --tag-dark-default-active-background-color: color-mix(in srgb, var(--hadal-ui-dim) 22%, transparent);
+    --tag-dark-default-active-border-color: color-mix(in srgb, var(--hadal-ui-dim) 48%, transparent);
+    --tag-dark-default-active-text-color: var(--hadal-syn-fg-bright);
+    --tag-dark-default-circular-background-color: color-mix(in srgb, var(--hadal-ui-dim) 30%, transparent);
+    --tag-dark-default-circular-border-color: var(--hadal-ui-dim);
+
+    --tag-dark-red-border-color: color-mix(in srgb, var(--hadal-syn-error) 32%, transparent);
+    --tag-dark-red-background-color: color-mix(in srgb, var(--hadal-syn-error) 12%, transparent);
+    --tag-dark-red-text-color: var(--hadal-syn-error);
+    --tag-dark-red-active-background-color: color-mix(in srgb, var(--hadal-syn-error) 22%, transparent);
+    --tag-dark-red-active-border-color: color-mix(in srgb, var(--hadal-syn-error) 48%, transparent);
+    --tag-dark-red-active-text-color: var(--hadal-syn-error);
+    --tag-dark-red-circular-background-color: color-mix(in srgb, var(--hadal-syn-error) 30%, transparent);
+    --tag-dark-red-circular-border-color: var(--hadal-syn-error);
+
+    --tag-dark-orange-border-color: color-mix(in srgb, var(--hadal-syn-orange) 32%, transparent);
+    --tag-dark-orange-background-color: color-mix(in srgb, var(--hadal-syn-orange) 12%, transparent);
+    --tag-dark-orange-text-color: var(--hadal-syn-orange);
+    --tag-dark-orange-active-background-color: color-mix(in srgb, var(--hadal-syn-orange) 22%, transparent);
+    --tag-dark-orange-active-border-color: color-mix(in srgb, var(--hadal-syn-orange) 48%, transparent);
+    --tag-dark-orange-active-text-color: var(--hadal-syn-orange);
+    --tag-dark-orange-circular-background-color: color-mix(in srgb, var(--hadal-syn-orange) 30%, transparent);
+    --tag-dark-orange-circular-border-color: var(--hadal-syn-orange);
+
+    --tag-dark-yellow-border-color: color-mix(in srgb, var(--hadal-syn-func) 32%, transparent);
+    --tag-dark-yellow-background-color: color-mix(in srgb, var(--hadal-syn-func) 12%, transparent);
+    --tag-dark-yellow-text-color: var(--hadal-syn-func);
+    --tag-dark-yellow-active-background-color: color-mix(in srgb, var(--hadal-syn-func) 22%, transparent);
+    --tag-dark-yellow-active-border-color: color-mix(in srgb, var(--hadal-syn-func) 48%, transparent);
+    --tag-dark-yellow-active-text-color: var(--hadal-syn-func);
+    --tag-dark-yellow-circular-background-color: color-mix(in srgb, var(--hadal-syn-func) 30%, transparent);
+    --tag-dark-yellow-circular-border-color: var(--hadal-syn-func);
+
+    --tag-dark-olive-border-color: color-mix(in srgb, var(--hadal-syn-string) 32%, transparent);
+    --tag-dark-olive-background-color: color-mix(in srgb, var(--hadal-syn-string) 12%, transparent);
+    --tag-dark-olive-text-color: var(--hadal-syn-string);
+    --tag-dark-olive-active-background-color: color-mix(in srgb, var(--hadal-syn-string) 22%, transparent);
+    --tag-dark-olive-active-border-color: color-mix(in srgb, var(--hadal-syn-string) 48%, transparent);
+    --tag-dark-olive-active-text-color: var(--hadal-syn-string);
+    --tag-dark-olive-circular-background-color: color-mix(in srgb, var(--hadal-syn-string) 30%, transparent);
+    --tag-dark-olive-circular-border-color: var(--hadal-syn-string);
+
+    --tag-dark-green-border-color: color-mix(in srgb, var(--hadal-syn-string) 32%, transparent);
+    --tag-dark-green-background-color: color-mix(in srgb, var(--hadal-syn-string) 12%, transparent);
+    --tag-dark-green-text-color: var(--hadal-syn-string);
+    --tag-dark-green-active-background-color: color-mix(in srgb, var(--hadal-syn-string) 22%, transparent);
+    --tag-dark-green-active-border-color: color-mix(in srgb, var(--hadal-syn-string) 48%, transparent);
+    --tag-dark-green-active-text-color: var(--hadal-syn-string);
+    --tag-dark-green-circular-background-color: color-mix(in srgb, var(--hadal-syn-string) 30%, transparent);
+    --tag-dark-green-circular-border-color: var(--hadal-syn-string);
+
+    --tag-dark-teal-border-color: color-mix(in srgb, var(--hadal-syn-add) 32%, transparent);
+    --tag-dark-teal-background-color: color-mix(in srgb, var(--hadal-syn-add) 12%, transparent);
+    --tag-dark-teal-text-color: var(--hadal-syn-add);
+    --tag-dark-teal-active-background-color: color-mix(in srgb, var(--hadal-syn-add) 22%, transparent);
+    --tag-dark-teal-active-border-color: color-mix(in srgb, var(--hadal-syn-add) 48%, transparent);
+    --tag-dark-teal-active-text-color: var(--hadal-syn-add);
+    --tag-dark-teal-circular-background-color: color-mix(in srgb, var(--hadal-syn-add) 30%, transparent);
+    --tag-dark-teal-circular-border-color: var(--hadal-syn-add);
+
+    --tag-dark-blue-border-color: color-mix(in srgb, var(--hadal-ui-accent) 32%, transparent);
+    --tag-dark-blue-background-color: color-mix(in srgb, var(--hadal-ui-accent) 12%, transparent);
+    --tag-dark-blue-text-color: var(--hadal-ui-accent);
+    --tag-dark-blue-active-background-color: color-mix(in srgb, var(--hadal-ui-accent) 22%, transparent);
+    --tag-dark-blue-active-border-color: color-mix(in srgb, var(--hadal-ui-accent) 48%, transparent);
+    --tag-dark-blue-active-text-color: var(--hadal-ui-accent);
+    --tag-dark-blue-circular-background-color: color-mix(in srgb, var(--hadal-ui-accent) 30%, transparent);
+    --tag-dark-blue-circular-border-color: var(--hadal-ui-accent);
+
+    --tag-dark-violet-border-color: color-mix(in srgb, var(--hadal-syn-builtin) 32%, transparent);
+    --tag-dark-violet-background-color: color-mix(in srgb, var(--hadal-syn-builtin) 12%, transparent);
+    --tag-dark-violet-text-color: var(--hadal-syn-builtin);
+    --tag-dark-violet-active-background-color: color-mix(in srgb, var(--hadal-syn-builtin) 22%, transparent);
+    --tag-dark-violet-active-border-color: color-mix(in srgb, var(--hadal-syn-builtin) 48%, transparent);
+    --tag-dark-violet-active-text-color: var(--hadal-syn-builtin);
+    --tag-dark-violet-circular-background-color: color-mix(in srgb, var(--hadal-syn-builtin) 30%, transparent);
+    --tag-dark-violet-circular-border-color: var(--hadal-syn-builtin);
+
+    --tag-dark-purple-border-color: color-mix(in srgb, var(--hadal-syn-builtin) 32%, transparent);
+    --tag-dark-purple-background-color: color-mix(in srgb, var(--hadal-syn-builtin) 12%, transparent);
+    --tag-dark-purple-text-color: var(--hadal-syn-builtin);
+    --tag-dark-purple-active-background-color: color-mix(in srgb, var(--hadal-syn-builtin) 22%, transparent);
+    --tag-dark-purple-active-border-color: color-mix(in srgb, var(--hadal-syn-builtin) 48%, transparent);
+    --tag-dark-purple-active-text-color: var(--hadal-syn-builtin);
+    --tag-dark-purple-circular-background-color: color-mix(in srgb, var(--hadal-syn-builtin) 30%, transparent);
+    --tag-dark-purple-circular-border-color: var(--hadal-syn-builtin);
+
+    --tag-dark-pink-border-color: color-mix(in srgb, var(--hadal-syn-number) 32%, transparent);
+    --tag-dark-pink-background-color: color-mix(in srgb, var(--hadal-syn-number) 12%, transparent);
+    --tag-dark-pink-text-color: var(--hadal-syn-number);
+    --tag-dark-pink-active-background-color: color-mix(in srgb, var(--hadal-syn-number) 22%, transparent);
+    --tag-dark-pink-active-border-color: color-mix(in srgb, var(--hadal-syn-number) 48%, transparent);
+    --tag-dark-pink-active-text-color: var(--hadal-syn-number);
+    --tag-dark-pink-circular-background-color: color-mix(in srgb, var(--hadal-syn-number) 30%, transparent);
+    --tag-dark-pink-circular-border-color: var(--hadal-syn-number);
+
+    --tag-dark-brown-border-color: color-mix(in srgb, var(--hadal-syn-rosewater) 32%, transparent);
+    --tag-dark-brown-background-color: color-mix(in srgb, var(--hadal-syn-rosewater) 12%, transparent);
+    --tag-dark-brown-text-color: var(--hadal-syn-rosewater);
+    --tag-dark-brown-active-background-color: color-mix(in srgb, var(--hadal-syn-rosewater) 22%, transparent);
+    --tag-dark-brown-active-border-color: color-mix(in srgb, var(--hadal-syn-rosewater) 48%, transparent);
+    --tag-dark-brown-active-text-color: var(--hadal-syn-rosewater);
+    --tag-dark-brown-circular-background-color: color-mix(in srgb, var(--hadal-syn-rosewater) 30%, transparent);
+    --tag-dark-brown-circular-border-color: var(--hadal-syn-rosewater);
+
+    --tag-dark-grey-border-color: color-mix(in srgb, var(--hadal-ui-dim) 32%, transparent);
+    --tag-dark-grey-background-color: color-mix(in srgb, var(--hadal-ui-dim) 12%, transparent);
+    --tag-dark-grey-text-color: var(--hadal-ui-dim);
+    --tag-dark-grey-active-background-color: color-mix(in srgb, var(--hadal-ui-dim) 22%, transparent);
+    --tag-dark-grey-active-border-color: color-mix(in srgb, var(--hadal-ui-dim) 48%, transparent);
+    --tag-dark-grey-active-text-color: var(--hadal-syn-fg-bright);
+    --tag-dark-grey-circular-background-color: color-mix(in srgb, var(--hadal-ui-dim) 30%, transparent);
+    --tag-dark-grey-circular-border-color: var(--hadal-ui-dim);
+
+    --tag-dark-black-border-color: color-mix(in srgb, var(--hadal-ui-dim) 32%, transparent);
+    --tag-dark-black-background-color: color-mix(in srgb, var(--hadal-bg) 62%, transparent);
+    --tag-dark-black-text-color: var(--hadal-ui-dim);
+    --tag-dark-black-active-background-color: color-mix(in srgb, var(--hadal-ui-line) 72%, transparent);
+    --tag-dark-black-active-border-color: color-mix(in srgb, var(--hadal-ui-dim) 48%, transparent);
+    --tag-dark-black-active-text-color: var(--hadal-syn-fg-bright);
+    --tag-dark-black-circular-background-color: color-mix(in srgb, var(--hadal-bg) 72%, transparent);
+    --tag-dark-black-circular-border-color: var(--hadal-ui-dim);
 
     --note-status-active: var(--hadal-status-working);
     --note-status-onhold: var(--hadal-status-idle);
     --note-status-completed: var(--hadal-status-done);
     --note-status-dropped: var(--hadal-status-blocked);
+    --task-icon-active: var(--hadal-status-working);
+    --task-icon-onhold: var(--hadal-status-idle);
+    --task-icon-completed: var(--hadal-status-done);
+    --task-icon-dropped: var(--hadal-status-blocked);
+
+    --task-progress-view-border-color: color-mix(in srgb, var(--hadal-ui-border) 70%, transparent);
+    --task-progress-view-background-color: color-mix(in srgb, var(--hadal-bg) 30%, transparent);
+    --task-progress-view-foreground-color: color-mix(in srgb, var(--hadal-syn-fg-bright) 60%, transparent);
+    --task-progress-view-completed-color: var(--hadal-status-done);
+  }
+
+  :root:has(body.acrylic-window) {
+    --page-background: transparent;
+    --editor-background: color-mix(in srgb, var(--hadal-bg) 70%, transparent);
+    --editor-drawer-background: color-mix(in srgb, var(--hadal-ui-popover) 78%, transparent);
+    --note-list-bar-background: color-mix(in srgb, var(--hadal-ui-canvas) 72%, transparent);
+    --sidebar-background: color-mix(in srgb, var(--hadal-ui-side) 72%, transparent);
+    --inline-dropdown-menu-background: color-mix(in srgb, var(--hadal-ui-popover) 82%, transparent);
+  }
+
+  :root:has(body.acrylic-window.platform-win32) {
+    --page-background: color-mix(in srgb, var(--hadal-bg) 40%, transparent);
   }
 }

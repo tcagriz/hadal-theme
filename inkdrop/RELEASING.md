@@ -55,9 +55,11 @@ The tag triggers `.github/workflows/publish.yml`. The workflow:
 5. Downloads and verifies that release asset. If the same version is already in
    the Inkdrop registry, it compares file contents and exits successfully only
    when they match.
-6. Otherwise converts the validated npm `package/` archive into the root-level
-   layout required by Inkdrop's registry, without changing its file contents, and
-   uploads that derived archive through the headless `scripts/publish.mjs`
+6. Otherwise converts the validated npm `package/` archive into Inkdrop's
+   registry layout with a leading `./` package root, without changing its file
+   contents. That leading component lets Inkdrop's installer apply its
+   `strip: 1` extraction while retaining `package.json` and `styles/`.
+7. Uploads the derived archive through the headless `scripts/publish.mjs`
    client. The job retries bounded registry propagation and requires the
    published normalized package manifest to match the original release asset
    before reporting success.

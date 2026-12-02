@@ -328,7 +328,7 @@ def prepare_inkdrop_artifact(artifact: Path, output: Path) -> Path:
                     if not relative:
                         continue
                     normalized = copy.copy(member)
-                    normalized.name = relative
+                    normalized.name = f"./{relative}"
                     stream = source.extractfile(member) if member.isfile() else None
                     registry.addfile(normalized, stream)
 

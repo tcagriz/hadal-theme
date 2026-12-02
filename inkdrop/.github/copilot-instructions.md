@@ -50,4 +50,6 @@ Before publishing, verify that the manifest version, changelog entry and
 release tag agree. Review generated files after `npx generate-palette` and do
 not commit unexpected output. Convert the immutable npm archive with
 `scripts/release.py prepare-inkdrop` and upload the verified result through
-`scripts/publish.mjs`; do not reintroduce the interactive `ipm-cli` keyring flow.
+`scripts/publish.mjs`; the archive must use a leading `./` package root so the
+Inkdrop installer's `strip: 1` extraction preserves `package.json` and `styles/`.
+Do not reintroduce the interactive `ipm-cli` keyring flow.

@@ -10,6 +10,7 @@
     --editor-special-char-color: var(--hadal-ui-comment);
     --editor-spelling-error-color: var(--hadal-syn-error);
     --editor-gutter-border-right: none;
+    --editor-gutter-border-right-color: var(--hadal-ui-border);
     --editor-gutter-color: var(--hadal-ui-comment);
     --editor-gutter-background-color: transparent;
     --editor-gutter-background-solid-color: var(--hadal-bg);
@@ -20,9 +21,13 @@
     --editor-tooltip-border-style: solid;
     --editor-tooltip-border-width: 1px;
     --editor-tooltip-border-color: var(--hadal-ui-border);
+    --editor-tooltip-box-shadow:
+      0 2px 4px color-mix(in srgb, var(--hadal-bg) 50%, transparent),
+      0 2px 10px color-mix(in srgb, var(--hadal-bg) 70%, transparent);
     --editor-tooltip-background-color: var(--hadal-ui-popover);
     --editor-tooltip-autocomplete-item-selected-background-color: var(--hadal-ui-active);
     --editor-tooltip-autocomplete-item-selected-color: var(--hadal-syn-fg-bright);
+    --editor-tooltip-autocomplete-section-border-color: var(--hadal-ui-border);
     --editor-inline-tooltip-color: var(--hadal-fg);
     --editor-inline-tooltip-background-color: var(--hadal-ui-popover);
     --editor-inline-tooltip-outline: 1px solid var(--hadal-ui-border);
@@ -69,10 +74,16 @@
     --syntax-name-definition-color: var(--hadal-syn-func);
     --syntax-name-function-color: var(--hadal-syn-func);
     --syntax-name-special-color: var(--hadal-syn-builtin);
+    --syntax-name-standard-color: var(--hadal-syn-builtin);
     --syntax-variable-name-color: var(--hadal-fg);
+    --syntax-variable-name-constant-color: var(--hadal-syn-number);
+    --syntax-variable-name-standard-color: var(--hadal-syn-builtin);
     --syntax-variable-name-function-color: var(--hadal-syn-func);
     --syntax-variable-name-special-color: var(--hadal-syn-builtin);
     --syntax-property-name-color: var(--hadal-syn-fg-bright);
+    --syntax-property-name-constant-color: var(--hadal-syn-number);
+    --syntax-property-name-standard-color: var(--hadal-syn-builtin);
+    --syntax-property-name-function-color: var(--hadal-syn-func);
     --syntax-tag-name-color: var(--hadal-syn-keyword);
     --syntax-attribute-name-color: var(--hadal-syn-func);
     --syntax-class-name-color: var(--hadal-syn-type);
@@ -86,19 +97,31 @@
     --syntax-regexp-color: var(--hadal-syn-orange);
     --syntax-url-color: var(--hadal-ui-accent);
     --syntax-number-color: var(--hadal-syn-number);
+    --syntax-literal-color: var(--hadal-syn-number);
+    --syntax-integer-color: var(--hadal-syn-number);
+    --syntax-float-color: var(--hadal-syn-number);
     --syntax-bool-color: var(--hadal-syn-number);
     --syntax-atom-color: var(--hadal-syn-number);
     --syntax-null-color: var(--hadal-syn-number);
     --syntax-self-color: var(--hadal-syn-builtin);
+    --syntax-unit-color: var(--hadal-syn-number);
     --syntax-color-color: var(--hadal-syn-number);
     --syntax-attribute-value-color: var(--hadal-syn-string);
 
     --syntax-keyword-color: var(--hadal-syn-keyword);
+    --syntax-operator-keyword-color: var(--hadal-syn-keyword);
+    --syntax-control-keyword-color: var(--hadal-syn-keyword);
+    --syntax-definition-keyword-color: var(--hadal-syn-keyword);
+    --syntax-module-keyword-color: var(--hadal-syn-keyword);
     --syntax-modifier-color: var(--hadal-syn-keyword);
     --syntax-operator-color: var(--hadal-syn-fg-bright);
     --syntax-separator-color: var(--hadal-ui-dim);
     --syntax-punctuation-color: var(--hadal-ui-dim);
     --syntax-bracket-color: var(--hadal-ui-dim);
+    --syntax-angle-bracket-color: var(--hadal-ui-dim);
+    --syntax-square-bracket-color: var(--hadal-ui-dim);
+    --syntax-paren-color: var(--hadal-ui-dim);
+    --syntax-brace-color: var(--hadal-ui-dim);
 
     --syntax-heading-color: var(--hadal-syn-func);
     --syntax-heading-font-weight: bold;

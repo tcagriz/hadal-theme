@@ -11,11 +11,57 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 UI = (ROOT / "styles" / "ui.css").read_text()
+SYNTAX = (ROOT / "styles" / "syntax.css").read_text()
 PREVIEW = (ROOT / "styles" / "preview.css").read_text()
 FIXTURE = (ROOT / "fixtures" / "palette-coverage.html").read_text()
 FIXTURE_CSS = (ROOT / "fixtures" / "palette-coverage.css").read_text()
 README = (ROOT / "README.md").read_text()
 MANIFEST = json.loads((ROOT / "package.json").read_text())
+VARIABLE_MANIFEST = json.loads(
+    (
+        ROOT
+        / "node_modules"
+        / "@inkdropapp"
+        / "css"
+        / "variables.json"
+    ).read_text()
+)
+SYNTAX_FALLBACKS = {
+    "--editor-gutter-border-right-color",
+    "--editor-tooltip-box-shadow",
+    "--editor-tooltip-autocomplete-section-border-color",
+    "--syntax-name-standard-color",
+    "--syntax-variable-name-constant-color",
+    "--syntax-variable-name-standard-color",
+    "--syntax-property-name-constant-color",
+    "--syntax-property-name-standard-color",
+    "--syntax-property-name-function-color",
+    "--syntax-literal-color",
+    "--syntax-integer-color",
+    "--syntax-float-color",
+    "--syntax-unit-color",
+    "--syntax-operator-keyword-color",
+    "--syntax-control-keyword-color",
+    "--syntax-definition-keyword-color",
+    "--syntax-module-keyword-color",
+    "--syntax-angle-bracket-color",
+    "--syntax-square-bracket-color",
+    "--syntax-paren-color",
+    "--syntax-brace-color",
+}
+PREVIEW_FALLBACKS = {
+    "--mde-preview-footnote-highlight-border-color",
+    "--mde-preview-codeblock-border-color",
+    "--mde-preview-metadata-section-background-color",
+}
+ACRYLIC_TOKENS = {
+    "--page-background",
+    "--editor-background",
+    "--editor-drawer-background",
+    "--note-list-bar-background",
+    "--sidebar-background",
+    "--inline-dropdown-menu-background",
+}
 REQUIRED_PREVIEW_ROLES = {
     "--mermaid-node-shadow": {"--hadal-bg"},
     "--mermaid-em-processor-background-color": {
@@ -51,6 +97,11 @@ REQUIRED_PROBES = {
     "cynefin-chaotic",
     "cynefin-clear",
     "cynefin-confusion",
+    "tag-red",
+    "tag-yellow",
+    "tag-blue",
+    "tag-violet",
+    "task-progress",
 }
 
 
@@ -75,6 +126,21 @@ def webp_dimensions(path: Path) -> tuple[int, int]:
 
 
 class ThemeCoverageTest(unittest.TestCase):
+    def test_manifest_follows_the_unified_theme_guide(self):
+        self.assertIs(MANIFEST["theme"], True)
+        self.assertEqual(MANIFEST["themeAppearance"], "dark")
+        self.assertEqual(
+            MANIFEST["styleSheets"],
+            ["palette.css", "ui.css", "syntax.css", "preview.css"],
+        )
+        for text, layer in (
+            (UI, "theme.ui"),
+            (SYNTAX, "theme.syntax"),
+            (PREVIEW, "theme.preview"),
+        ):
+            with self.subTest(layer=layer):
+                self.assertTrue(text.startswith(f"@layer {layer} {{"))
+
     def test_notebook_color_uses_shared_palette_role(self):
         value = declaration(UI, "--note-list-view-item-notebook-color")
         self.assertEqual(value, "var(--hadal-ui-dim)")
@@ -86,6 +152,41 @@ class ThemeCoverageTest(unittest.TestCase):
                 self.assertEqual(set(re.findall(r"--hadal-[a-z0-9-]+", value)), roles)
                 self.assertNotRegex(value, r"#[0-9a-fA-F]{3,8}|\bhsl\(|\brgb\(")
 
+    def test_guide_ui_categories_use_shared_palette_roles(self):
+        dark_tags = {
+            token
+            for token in VARIABLE_MANIFEST["tags"]
+            if token.startswith("--tag-dark-")
+        }
+        self.assertEqual(len(dark_tags), 112)
+        tokens = {
+            *dark_tags,
+            *VARIABLE_MANIFEST["status"],
+            *VARIABLE_MANIFEST["task-progress"],
+        }
+        for token in tokens:
+            with self.subTest(token=token):
+                value = declaration(UI, token)
+                self.assertRegex(value, r"--hadal-[a-z0-9-]+")
+                self.assertNotRegex(value, r"#[0-9a-fA-F]{3,8}|\bhsl\(|\brgb\(")
+
+        self.assertIn(":root:has(body.acrylic-window)", UI)
+        self.assertIn(":root:has(body.acrylic-window.platform-win32)", UI)
+        for token in ACRYLIC_TOKENS:
+            with self.subTest(token=token):
+                self.assertIn(token, UI)
+
+    def test_guide_editor_and_preview_fallbacks_use_shared_roles(self):
+        for text, tokens in (
+            (SYNTAX, SYNTAX_FALLBACKS),
+            (PREVIEW, PREVIEW_FALLBACKS),
+        ):
+            for token in tokens:
+                with self.subTest(token=token):
+                    value = declaration(text, token)
+                    self.assertRegex(value, r"--hadal-[a-z0-9-]+")
+                    self.assertNotRegex(value, r"#[0-9a-fA-F]{3,8}|\bhsl\(|\brgb\(")
+
     def test_generated_palette_resolves_new_tokens_without_hsl(self):
         palette_path = ROOT / "palette.json"
         self.assertTrue(
@@ -96,6 +197,15 @@ class ThemeCoverageTest(unittest.TestCase):
         tokens = {
             "--note-list-view-item-notebook-color",
             *REQUIRED_PREVIEW_ROLES,
+            *SYNTAX_FALLBACKS,
+            *PREVIEW_FALLBACKS,
+            *VARIABLE_MANIFEST["status"],
+            *VARIABLE_MANIFEST["task-progress"],
+            *(
+                token
+                for token in VARIABLE_MANIFEST["tags"]
+                if token.startswith("--tag-dark-")
+            ),
         }
         tokens.update(
             token
@@ -123,6 +233,10 @@ class ThemeCoverageTest(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertIn(token, FIXTURE_CSS)
         self.assertIn("data-notebook-label", FIXTURE)
+        self.assertIn("acrylic-window", FIXTURE)
+        self.assertIn("--tag-dark-blue-background-color", FIXTURE_CSS)
+        self.assertIn("--task-progress-view-completed-color", FIXTURE_CSS)
+        self.assertIn("--syntax-keyword-color", FIXTURE_CSS)
 
     def test_preview_asset_is_optimized_and_packaged(self):
         image = ROOT / "assets" / "inkdrop-preview.webp"
