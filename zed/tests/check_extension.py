@@ -35,6 +35,7 @@ PACKAGE_FILES = (
     ".github/dependabot.yml",
     ".github/pull_request_template.md",
     ".github/workflows/check.yml",
+    "CHANGELOG.md",
     "LICENSE",
     "README.md",
     "SECURITY.md",
@@ -77,6 +78,15 @@ def validate_manifest(path: Path) -> dict:
         require_string(manifest, key)
     if SEMVER.fullmatch(manifest["version"]) is None:
         raise ZedExtensionError("extension.toml: version must be semver X.Y.Z")
+    changelog = path.parent / "CHANGELOG.md"
+    if not changelog.is_file() or re.search(
+        rf"^##\s+{re.escape(manifest['version'])}\s*$",
+        changelog.read_text(encoding="utf-8"),
+        re.MULTILINE,
+    ) is None:
+        raise ZedExtensionError(
+            f"CHANGELOG.md has no {manifest['version']} section"
+        )
     if (
         not isinstance(manifest["schema_version"], int)
         or isinstance(manifest["schema_version"], bool)

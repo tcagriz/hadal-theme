@@ -2,10 +2,15 @@
 """Regression tests for the palette schema and generated theme outputs."""
 
 from copy import deepcopy
+from contextlib import redirect_stdout
 import importlib.util
+from io import StringIO
 import json
 from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,7 +144,31 @@ class GeneratorTest(unittest.TestCase):
             with self.subTest(output=relative_path):
                 path = ROOT / relative_path
                 self.assertTrue(path.is_file(), f"missing generated file: {relative_path}")
-                self.assertEqual(path.read_text(), generator())
+                self.assertEqual(path.read_bytes(), generator().encode("utf-8"))
+
+    def test_check_rejects_crlf_generated_output(self):
+        with TemporaryDirectory(prefix="hadal-build-test-") as directory:
+            root = Path(directory)
+            path = root / "test.txt"
+            path.write_bytes(b"first\r\nsecond\r\n")
+            with patch.object(BUILD, "ROOT", root), \
+                    patch.object(BUILD, "OUTPUTS", {"test.txt": lambda: "first\nsecond\n"}), \
+                    patch.object(sys, "argv", ["build.py", "--check"]), \
+                    redirect_stdout(StringIO()):
+                with self.assertRaises(SystemExit) as error:
+                    BUILD.main()
+            self.assertEqual(error.exception.code, 1)
+            self.assertEqual(path.read_bytes(), b"first\r\nsecond\r\n")
+
+    def test_generator_writes_utf8_lf_bytes(self):
+        with TemporaryDirectory(prefix="hadal-build-test-") as directory:
+            root = Path(directory)
+            with patch.object(BUILD, "ROOT", root), \
+                    patch.object(BUILD, "OUTPUTS", {"test.txt": lambda: "caf\u00e9\n"}), \
+                    patch.object(sys, "argv", ["build.py"]), \
+                    redirect_stdout(StringIO()):
+                BUILD.main()
+            self.assertEqual((root / "test.txt").read_bytes(), b"caf\xc3\xa9\n")
 
     def test_generated_json_is_valid(self):
         for relative_path, generator in BUILD.OUTPUTS.items():

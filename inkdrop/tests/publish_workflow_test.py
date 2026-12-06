@@ -433,6 +433,10 @@ def test_workflow_shape() -> None:
     assert "secrets." not in CHECK
     assert all("environment:" not in job for job in jobs(CHECK).values())
     assert "python3 tests/publish_workflow_test.py" in CHECK
+    for workflow in (CHECK, validate):
+        assert workflow.index("npm ci") < workflow.index(
+            "npx --no-install puppeteer browsers install chrome"
+        ) < workflow.index("npx generate-palette")
 
 
 def main() -> None:

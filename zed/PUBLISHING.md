@@ -48,11 +48,11 @@ Add this entry to `extensions.toml`:
 ```toml
 [hadal-abyss-theme]
 submodule = "extensions/hadal-abyss-theme"
-version = "0.1.0"
+version = "0.1.1"
 ```
 
 Verify that the submodule commit is reachable from the mirror's `main`, its
-`extension.toml` version is still `0.1.0`, and then run:
+`extension.toml` version is still `0.1.1`, and then run:
 
 ```sh
 pnpm sort-extensions

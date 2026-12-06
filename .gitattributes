@@ -1,0 +1,16 @@
+# Generated themes and scripts must use the same bytes on every platform.
+/.gitattributes text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.lua text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.conf text eol=lf
+*.zsh text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.ps1 text eol=lf
+/ghostty/hadal text eol=lf
