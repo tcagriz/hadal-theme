@@ -1,0 +1,140 @@
+{
+  "roles": {
+    "core": "bg cursor fg selection",
+    "ansi": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15",
+    "ui": "accent active border canvas comment dim focus hover input line popover raised side solid",
+    "syntax": "add builtin error fg_bright func invalid keyword number orange rosewater string type",
+    "status": "blocked done idle unknown working",
+    "tints": "diff_add diff_change diff_delete diff_text error_bg hint_bg info_bg warn_bg"
+  },
+  "outputs": {
+    "inkdrop/styles/palette.css": {
+      "core": "bg cursor fg selection",
+      "ansi": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15",
+      "ui": "accent active border canvas comment dim focus hover input line popover raised side solid",
+      "syntax": "add builtin error fg_bright func invalid keyword number orange rosewater string type",
+      "status": "blocked done idle unknown working",
+      "tints": "diff_add diff_change diff_delete diff_text error_bg hint_bg info_bg warn_bg"
+    },
+    "vscode/themes/hadal-color-theme.json": {
+      "core": "bg cursor fg selection",
+      "ansi": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15",
+      "ui": "accent active border canvas comment dim focus hover input line popover raised side solid",
+      "syntax": "add builtin error fg_bright func invalid keyword number orange string type",
+      "status": "-",
+      "tints": "diff_add diff_delete error_bg info_bg warn_bg"
+    },
+    "zed/themes/hadal.json": {
+      "core": "bg cursor fg selection",
+      "ansi": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15",
+      "ui": "accent active border canvas comment dim focus hover line popover side",
+      "syntax": "builtin error func keyword number orange string type",
+      "status": "-",
+      "tints": "error_bg hint_bg info_bg warn_bg"
+    },
+    "neovim/lua/hadal/palette.lua": {
+      "core": "bg cursor fg selection",
+      "ansi": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15",
+      "ui": "accent active border comment dim hover input line popover side",
+      "syntax": "add builtin error func invalid keyword number orange string type",
+      "status": "-",
+      "tints": "diff_add diff_change diff_delete diff_text error_bg hint_bg info_bg warn_bg"
+    },
+    "herdr-app/hadal.json": {
+      "core": "bg cursor fg selection",
+      "ansi": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15",
+      "ui": "accent active border canvas dim hover input line popover raised side solid",
+      "syntax": "-",
+      "status": "blocked done idle unknown working",
+      "tints": "-"
+    },
+    "wezterm/hadal.lua": {
+      "core": "bg cursor fg selection",
+      "ansi": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15",
+      "ui": "-",
+      "syntax": "-",
+      "status": "-",
+      "tints": "-"
+    },
+    "ghostty/hadal": {
+      "core": "bg cursor fg selection",
+      "ansi": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15",
+      "ui": "-",
+      "syntax": "-",
+      "status": "-",
+      "tints": "-"
+    },
+    "cmux/hadal.json": {
+      "core": "-",
+      "ansi": "-",
+      "ui": "accent active border comment dim focus solid",
+      "syntax": "add builtin error func invalid keyword number orange rosewater string",
+      "status": "-",
+      "tints": "-"
+    },
+    "opencode/hadal.json": {
+      "core": "bg fg",
+      "ansi": "-",
+      "ui": "accent border comment dim line popover raised side solid",
+      "syntax": "builtin error fg_bright func keyword number orange rosewater string type",
+      "status": "-",
+      "tints": "diff_add diff_delete"
+    },
+    "opencode/v1/hadal.json": {
+      "core": "bg fg",
+      "ansi": "-",
+      "ui": "accent border comment dim focus line popover raised side",
+      "syntax": "add error fg_bright func keyword number orange rosewater string type",
+      "status": "-",
+      "tints": "diff_add diff_delete"
+    },
+    "tmux/hadal.conf": {
+      "core": "bg fg",
+      "ansi": "1 2 3 4 5 6 9 12 13 14",
+      "ui": "border comment dim input line side",
+      "syntax": "func rosewater",
+      "status": "-",
+      "tints": "-"
+    },
+    "starship/hadal.toml": {
+      "core": "bg fg",
+      "ansi": "1 2 3 4 5 6 9 12 14",
+      "ui": "border comment dim input line",
+      "syntax": "func orange rosewater",
+      "status": "-",
+      "tints": "-"
+    },
+    "zsh/hadal.zsh": {
+      "core": "fg",
+      "ansi": "3 12",
+      "ui": "accent active border comment dim",
+      "syntax": "builtin error fg_bright func number string",
+      "status": "-",
+      "tints": "-"
+    },
+    "herdr-tui/theme.toml": {
+      "core": "bg fg",
+      "ansi": "6 12 13",
+      "ui": "accent active comment dim input line raised side",
+      "syntax": "error func orange string",
+      "status": "-",
+      "tints": "-"
+    },
+    "lsd/colors.yaml": {
+      "core": "fg",
+      "ansi": "1 2 3 5 6 12",
+      "ui": "border comment dim",
+      "syntax": "builtin error func orange string",
+      "status": "-",
+      "tints": "-"
+    },
+    "lazygit/config.yml": {
+      "core": "fg",
+      "ansi": "-",
+      "ui": "accent active border raised",
+      "syntax": "error func",
+      "status": "-",
+      "tints": "-"
+    }
+  }
+}

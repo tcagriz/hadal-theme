@@ -77,13 +77,36 @@ Regenerate and verify them with Python 3:
 ```sh
 python3 scripts/build.py
 python3 scripts/build.py --check
-python3 -m unittest tests/build_test.py
+python3 scripts/port_conformance.py
+python3 -m unittest tests/build_test.py tests/port_conformance_test.py
 ```
 
 The test suite validates the complete palette schema, every generator in
 `scripts/build.py::OUTPUTS`, deterministic byte output from an in-memory fixture
-and equality with the generated files. When changing a color, commit both the
-palette and every regenerated file.
+and equality with the generated files. It also checks generated JSON syntax;
+package-specific schema and application checks remain separate. When changing a
+color, commit both the palette and every regenerated file.
+
+The conformance report measures whether changing each individual palette role
+changes a generator's output. `palette/port-conformance.json` records the
+reviewed role baseline for the palette and for every output and group:
+whitespace-separated role names (ANSI indices are zero-based), or `-` for a
+group not directly consumed by that output. CI fails if the palette roles
+change without review, an output has no declaration, a declared role stops
+affecting the output, or a new role appears without an updated declaration.
+Review and update the baseline deliberately when adding ports or changing
+mappings; a missing group is an approved exception only for that output, not a
+claim that the application lacks those features.
+
+The report labels groups **complete** when all palette roles in that group are
+consumed, **partial** when some are consumed, and **N/A** when none are.
+Partial or N/A can be intentional: for example, cmux's generated file themes
+its chrome while Ghostty supplies terminal colors; a port may also express
+status colors using syntax or UI roles instead of the `status` group. The
+report lists observed and unobserved roles for each partial group. These
+labels describe sensitivity to the tested palette values, not semantic
+correctness, application support, contrast, or real installation.
+Hand-written mappings are outside this report.
 
 The following hand-written files contain mappings or tool-specific settings rather
 than generated color data:
