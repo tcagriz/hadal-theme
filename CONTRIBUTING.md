@@ -120,6 +120,22 @@ than generated color data:
 - `lsd/config.yaml`
 - `install.sh` and `scripts/build.py`
 
+### Hand-maintained theme mappings
+
+| Mapping | Representative coverage and intentional boundaries |
+| --- | --- |
+| Inkdrop `styles/ui.css`, `syntax.css`, `preview.css` | UI, editor, syntax, Markdown and Mermaid roles use the generated palette. `tests/manual_mappings_test.py` checks references and representative states; `inkdrop/tests/theme_coverage_test.py` additionally covers tags, status, task progress and preview fallbacks. Acrylic overrides and `transparent` values are intentional. |
+| Neovim `colors/hadal.lua` | Core UI, syntax, diagnostics, diff, terminal and selected plugin groups are checked against palette roles in headless Neovim. Plugin highlight definitions do not require or verify the plugins themselves. |
+| Neovim `lua/hadal/bufferline.lua`, `lazy.lua` | Buffer and diagnostic states are tested without installing bufferline.nvim; custom options remain intact. The optional lazy spec is integration configuration, not a separate palette. |
+| Inkdrop `fixtures/palette-coverage.css` | A synthetic preview fixture, not a shipped theme mapping. Existing Inkdrop coverage and browser fixture checks validate its selected probes; real application rendering is tracked in #49. |
+| `lsd/config.yaml`, package manifests, installer scripts | Configuration and metadata rather than handwritten color mappings; lsd colors and editor theme data are generated. Format and installation checks remain separate. |
+
+Run `python3 -m unittest tests/manual_mappings_test.py` to check representative
+Inkdrop mappings and run the existing Neovim smoke test plus palette-role
+assertions in a temporary HOME/XDG profile. Neovim 0.10+ is required for the
+headless portion; it is skipped if unavailable locally and required in CI.
+These checks do not prove contrast or real Inkdrop/plugin rendering.
+
 ## Validation
 
 Run the smallest relevant checks before committing:

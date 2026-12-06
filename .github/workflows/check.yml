@@ -21,6 +21,21 @@ jobs:
         run: python3 -m unittest tests/actions_policy_test.py
       - name: Palette schema and generators
         run: python3 -m unittest tests/build_test.py tests/port_conformance_test.py
+      - name: Inkdrop hand-maintained mappings
+        run: python3 -m unittest tests/manual_mappings_test.InkdropMappingTest
+      - name: Neovim mapping checks on supported versions
+        run: |
+          for version in 0.12.7 0.10.4; do
+            case "$version" in
+              0.12.7) sha="bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12" ;;
+              0.10.4) sha="95aaa8e89473f5421114f2787c13ae0ec6e11ebbd1a13a1bd6fcf63420f8073f" ;;
+            esac
+            curl -fsSL "https://github.com/neovim/neovim/releases/download/v${version}/nvim-linux-x86_64.tar.gz" -o "$RUNNER_TEMP/nvim.tar.gz"
+            printf '%s  %s\n' "$sha" "$RUNNER_TEMP/nvim.tar.gz" | sha256sum --check -
+            mkdir -p "$RUNNER_TEMP/nvim-$version"
+            tar -xzf "$RUNNER_TEMP/nvim.tar.gz" -C "$RUNNER_TEMP/nvim-$version" --strip-components=1
+            PATH="$RUNNER_TEMP/nvim-$version/bin:$PATH" HADAL_REQUIRE_NVIM=1 python3 -m unittest tests/manual_mappings_test.NeovimMappingTest
+          done
       - name: Mirror synchronization
         run: bash tests/sync_test.sh
       - name: Shell scripts
