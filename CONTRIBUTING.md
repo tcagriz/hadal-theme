@@ -115,6 +115,38 @@ labels describe sensitivity to the tested palette values, not semantic
 correctness, application support, contrast, or real installation.
 Hand-written mappings are outside this report.
 
+### Contrast audit
+
+Run `python3 scripts/contrast_audit.py` and
+`python3 -m unittest tests/contrast_audit_test.py`. The CI summary reports
+representative opaque foreground/background pairs, including text, diagnostics,
+selected states, non-text indicators and a purely decorative divider. These are
+palette-level measurements, not proof that any application or its rendered,
+transparent or blended states conform to WCAG.
+
+The report uses WCAG 2.2 reference targets of 4.5:1 for normal text and 3:1 for
+necessary non-text indicators. Decorative elements have no target; whether an
+actual divider is decorative must be determined in its usage context. Ratios
+are compared without rounding, even though the report displays two decimals.
+The targets identify known low contrast; they are not waived by a passing CI
+result. CI checks against the individually recorded ratio floors in
+`palette/contrast-baseline.json`, which are truncated to six decimals from
+the current palette so existing low-contrast pairs remain visible but may not
+silently regress. Review the report and update the baseline deliberately when
+changing a pair or accepting a regression; the baseline is not a color source.
+
+The current palette includes low-contrast comments, keywords, popup and selected
+text, and several diagnostic colors. See the report for the full current list.
+An optional Hadal High Contrast variant is planned under #11; it must not change
+the default palette. Inkdrop's separately selectable variant is deferred. This
+audit alone does not provide or publish the variant.
+
+The targets are based on [WCAG 2.2 contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
+The audited pairings include representative Neovim highlights and Inkdrop
+syntax/editor mappings; other applications can use different foregrounds,
+transparency and backgrounds.
+
 The following hand-written files contain mappings or tool-specific settings rather
 than generated color data:
 

@@ -77,6 +77,13 @@ jobs:
       - name: Generated port conformance
         shell: bash
         run: python3 scripts/port_conformance.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Palette contrast audit
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/contrast_audit.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Contrast audit tests
+        run: python3 -m unittest tests/contrast_audit_test.py
       - name: GitHub Actions supply chain
         run: python3 -m unittest tests/actions_policy_test.py
       - name: Palette schema and generators
