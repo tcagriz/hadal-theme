@@ -141,6 +141,12 @@ class GeneratorTest(unittest.TestCase):
                 self.assertTrue(path.is_file(), f"missing generated file: {relative_path}")
                 self.assertEqual(path.read_text(), generator())
 
+    def test_generated_json_is_valid(self):
+        for relative_path, generator in BUILD.OUTPUTS.items():
+            if relative_path.endswith(".json"):
+                with self.subTest(output=relative_path):
+                    json.loads(generator())
+
 
 if __name__ == "__main__":
     unittest.main()

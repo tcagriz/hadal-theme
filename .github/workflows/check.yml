@@ -14,10 +14,13 @@ jobs:
           python-version: "3.x"
       - name: Generated files are up to date
         run: python3 scripts/build.py --check
+      - name: Generated port conformance
+        shell: bash
+        run: python3 scripts/port_conformance.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: GitHub Actions supply chain
         run: python3 -m unittest tests/actions_policy_test.py
       - name: Palette schema and generators
-        run: python3 -m unittest tests/build_test.py
+        run: python3 -m unittest tests/build_test.py tests/port_conformance_test.py
       - name: Mirror synchronization
         run: bash tests/sync_test.sh
       - name: Shell scripts
