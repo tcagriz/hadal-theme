@@ -159,7 +159,7 @@ test_syncs_and_updates_feature_branch() {
   assert_eq "$(git -C "$TARGET" rev-list --count main..sync/vscode)" "1"
   diff -qr --exclude=.git "$TARGET" "$SOURCE/vscode" >/dev/null
   git -C "$TARGET" merge-base --is-ancestor main sync/vscode
-  git -C "$TARGET" show -s --format=%B HEAD | grep -Fq "$first_source"
+  git -C "$TARGET" show -s --format=%B HEAD | grep -F "$first_source" >/dev/null
   [ -z "$(git -C "$TARGET" remote)" ]
 
   printf 'theme-v3\n' > "$SOURCE/vscode/theme.txt"
