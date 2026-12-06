@@ -56,5 +56,33 @@
     "done": "#22aa44",
     "idle": "#406385",
     "unknown": "#384887"
+  },
+  "variants": {
+    "high_contrast": {
+      "core": {
+        "fg": "#d7e4ff",
+        "selection": "#a03d55"
+      },
+      "ui": {
+        "border": "#8296bc",
+        "comment": "#99a9d8",
+        "dim": "#99b3ce",
+        "accent": "#86b8ff",
+        "focus": "#8caae1"
+      },
+      "syntax": {
+        "keyword": "#7cb7ff",
+        "error": "#ff858a",
+        "invalid": "#ff8099",
+        "orange": "#ff9860",
+        "builtin": "#c6a1e2",
+        "add": "#66d3bf"
+      },
+      "status": {
+        "blocked": "#ff858a",
+        "idle": "#99b3ce",
+        "unknown": "#99a9d8"
+      }
+    }
   }
 }

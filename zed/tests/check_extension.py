@@ -43,6 +43,7 @@ PACKAGE_FILES = (
     "tests/check_extension.py",
     "tests/check_extension_test.py",
     "themes/hadal.json",
+    "themes/hadal-high-contrast.json",
 )
 
 
@@ -190,7 +191,7 @@ def validate_style(style: dict) -> None:
             validate_nullable_color(value, path)
 
 
-def validate_theme(path: Path, manifest: dict) -> dict:
+def validate_theme(path: Path, manifest: dict, expected_name="Hadal Abyss") -> dict:
     try:
         theme = json.loads(path.read_text())
     except json.JSONDecodeError as error:
@@ -207,8 +208,8 @@ def validate_theme(path: Path, manifest: dict) -> dict:
         raise ZedExtensionError("theme file must contain exactly one theme")
 
     entry = themes[0]
-    if entry.get("name") != "Hadal Abyss":
-        raise ZedExtensionError("theme entry name must be Hadal Abyss")
+    if entry.get("name") != expected_name:
+        raise ZedExtensionError(f"theme entry name must be {expected_name}")
     if entry.get("appearance") != "dark":
         raise ZedExtensionError("theme appearance must be dark")
     style = entry.get("style")
@@ -283,6 +284,10 @@ def main() -> None:
     root = args.root.resolve()
     manifest = validate_manifest(root / "extension.toml")
     validate_theme(root / "themes" / "hadal.json", manifest)
+    validate_theme(
+        root / "themes" / "hadal-high-contrast.json", manifest,
+        "Hadal Abyss High Contrast",
+    )
     expected_files(root)
     if args.package:
         package_extension(root, args.package)

@@ -35,6 +35,11 @@ Then select **Hadal Abyss** in Zed's Theme Selector, or add it to `settings.json
 
 Use any light theme you prefer for the `light` value.
 
+For the optional **Hadal Abyss High Contrast** variant, also copy
+`themes/hadal-high-contrast.json` into the same theme directory and select it
+in the Theme Selector. Its representative opaque contrast checks do not cover
+all transparency, terminal colors or application states.
+
 ## Validate a development extension
 
 From the `zed/` package root:
@@ -44,7 +49,8 @@ python3 tests/check_extension.py --package /tmp/hadal-zed-extension.tar.gz
 ```
 
 In Zed, open **Extensions → Install Dev Extension**, select this repository,
-then open the Theme Selector and choose **Hadal Abyss**. Reload the window if needed
+then open the Theme Selector and choose **Hadal Abyss** or **Hadal Abyss High
+Contrast**. Reload the window if needed
 and confirm the editor, terminal and UI render without errors.
 
 ## Update and uninstall

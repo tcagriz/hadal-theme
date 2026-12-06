@@ -1,10 +1,12 @@
 vim.cmd("hi clear")
 if vim.fn.exists("syntax_on") == 1 then vim.cmd("syntax reset") end
-vim.g.colors_name = "hadal"
+local high_contrast = vim.g.hadal_loading_high_contrast == true
+vim.g.colors_name = high_contrast and "hadal-high-contrast" or "hadal"
 vim.o.termguicolors = true
 vim.o.background = "dark"
 
-local c = require("hadal.palette")
+local c = require(high_contrast and "hadal.palette_high_contrast" or "hadal.palette")
+package.loaded["hadal.bufferline"] = nil
 
 local ansi = c.ansi
 for i, color in ipairs(ansi) do

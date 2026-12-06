@@ -31,6 +31,9 @@ execution.
 ```
 
 Restart Neovim or run `:Lazy sync`, then the colorscheme will load automatically.
+For the optional variant, use `vim.cmd.colorscheme("hadal-high-contrast")` instead.
+Switching colorschemes invalidates the Hadal bufferline palette cache; restart or
+reapply bufferline's highlights to update an already running bufferline.
 
 ## Development checks
 

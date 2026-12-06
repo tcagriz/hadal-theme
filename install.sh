@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Install the Hadal theme files.
 #
-# Usage: ./install.sh [--copy] [--dry-run] [tool ...]
+# Usage: ./install.sh [--copy] [--dry-run] [--high-contrast] [tool ...]
 #   --copy      copy files instead of symlinking them into place
 #   --dry-run   print what would happen without changing anything
+#   --high-contrast  install the optional High Contrast theme instead
 #   tool        herdr-app, zed, ghostty, opencode, neovim, lsd, snippets (default: all)
 #
 # Files owned entirely by the theme (herdr-app, zed, ghostty, neovim colorscheme, lsd colors)
@@ -19,12 +20,14 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
 MODE="link"
 DRY=0
+HIGH_CONTRAST=0
 TOOLS=()
 
 for arg in "$@"; do
   case "$arg" in
     --copy) MODE=copy ;;
     --dry-run) DRY=1 ;;
+    --high-contrast) HIGH_CONTRAST=1 ;;
     -h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     herdr-app|zed|ghostty|opencode|neovim|lsd|snippets) TOOLS+=("$arg") ;;
     *) echo "unknown argument: $arg" >&2; exit 2 ;;
@@ -72,34 +75,51 @@ for tool in "${TOOLS[@]}"; do
   echo "[$tool]"
   case "$tool" in
     herdr-app)
-      place "$ROOT/herdr-app/hadal.json" "$CONFIG/herdr-app/themes/hadal.json"
-      echo "  select the 'hadal' theme in herdr-app settings"
+      name=hadal
+      [ "$HIGH_CONTRAST" = 1 ] && name=hadal-high-contrast
+      place "$ROOT/herdr-app/$name.json" "$CONFIG/herdr-app/themes/$name.json"
+      echo "  select the '$name' theme in herdr-app settings"
       ;;
     zed)
-      place "$ROOT/zed/themes/hadal.json" "$CONFIG/zed/themes/hadal.json"
-      echo "  set \"theme\": { \"dark\": \"Hadal\" } in Zed settings.json"
+      name=hadal
+      label="Hadal Abyss"
+      if [ "$HIGH_CONTRAST" = 1 ]; then name=hadal-high-contrast; label="Hadal Abyss High Contrast"; fi
+      place "$ROOT/zed/themes/$name.json" "$CONFIG/zed/themes/$name.json"
+      echo "  select '$label' in Zed"
       ;;
     ghostty)
       # Always a real file: cmux does not list symlinked themes. Re-run to update it.
-      dest="$CONFIG/ghostty/themes/hadal"
-      place "$ROOT/ghostty/hadal" "$dest" copy
-      echo "  set 'theme = hadal' in your Ghostty config (cmux: cmux themes set hadal)"
+      name=hadal
+      [ "$HIGH_CONTRAST" = 1 ] && name=hadal-high-contrast
+      dest="$CONFIG/ghostty/themes/$name"
+      place "$ROOT/ghostty/$name" "$dest" copy
+      echo "  set 'theme = $name' in your Ghostty config (cmux: cmux themes set $name)"
       ;;
     opencode)
-      place "$ROOT/opencode/hadal.json" "$CONFIG/opencode/themes/hadal.json"
-      echo "  opencode 2.x: set \"theme\": {\"name\": \"hadal\", \"mode\": \"dark\"} in $CONFIG/opencode/cli.json"
+      name=hadal
+      [ "$HIGH_CONTRAST" = 1 ] && name=hadal-high-contrast
+      place "$ROOT/opencode/$name.json" "$CONFIG/opencode/themes/$name.json"
+      echo "  opencode 2.x: set \"theme\": {\"name\": \"$name\", \"mode\": \"dark\"} in $CONFIG/opencode/cli.json"
       ;;
     neovim)
       place "$ROOT/neovim/colors/hadal.lua" "$CONFIG/nvim/colors/hadal.lua"
       place "$ROOT/neovim/lua/hadal/palette.lua" "$CONFIG/nvim/lua/hadal/palette.lua"
       place "$ROOT/neovim/lua/hadal/bufferline.lua" "$CONFIG/nvim/lua/hadal/bufferline.lua"
       place "$ROOT/neovim/lazy.lua" "$CONFIG/nvim/lua/plugins/hadal-bufferline.lua"
-      echo "  add 'vim.cmd.colorscheme(\"hadal\")' to your init.lua"
+      name=hadal
+      if [ "$HIGH_CONTRAST" = 1 ]; then
+        place "$ROOT/neovim/colors/hadal-high-contrast.lua" "$CONFIG/nvim/colors/hadal-high-contrast.lua"
+        place "$ROOT/neovim/lua/hadal/palette_high_contrast.lua" "$CONFIG/nvim/lua/hadal/palette_high_contrast.lua"
+        name=hadal-high-contrast
+      fi
+      echo "  add 'vim.cmd.colorscheme(\"$name\")' to your init.lua"
       echo "  bufferline.nvim: applied via lazy.nvim spec; without lazy use"
       echo "    require('bufferline').setup({ highlights = require('hadal.bufferline') })"
       ;;
     lsd)
-      place "$ROOT/lsd/colors.yaml" "$CONFIG/lsd/colors.yaml"
+      source="$ROOT/lsd/colors.yaml"
+      [ "$HIGH_CONTRAST" = 1 ] && source="$ROOT/lsd/high-contrast.yaml"
+      place "$source" "$CONFIG/lsd/colors.yaml"
       if [ -e "$CONFIG/lsd/config.yaml" ]; then
         echo "  keep existing config.yaml; make sure it contains: color: { theme: custom }"
       else

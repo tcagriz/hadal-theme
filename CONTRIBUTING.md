@@ -72,6 +72,11 @@ generated from it and must not be edited by hand:
 - `inkdrop/styles/palette.css`
 - `vscode/themes/hadal-color-theme.json`
 
+The corresponding `*-high-contrast` files, `neovim/lua/hadal/palette_high_contrast.lua`,
+`herdr-tui/high-contrast.toml`, `lsd/high-contrast.yaml`, and
+`lazygit/high-contrast.yml` are also generated. Inkdrop has no variant output.
+The complete output lists are `OUTPUTS` and `VARIANT_OUTPUTS` in `scripts/build.py`.
+
 Regenerate and verify them with Python 3:
 
 ```sh
@@ -82,7 +87,7 @@ python3 -m unittest tests/build_test.py tests/port_conformance_test.py tests/che
 ```
 
 The test suite validates the complete palette schema, every generator in
-`scripts/build.py::OUTPUTS`, deterministic byte output from an in-memory fixture
+`scripts/build.py::OUTPUTS` and `VARIANT_OUTPUTS`, deterministic byte output from an in-memory fixture
 and equality with the generated files. It also checks generated JSON syntax;
 package-specific schema and application checks remain separate. When changing a
 color, commit both the palette and every regenerated file.
@@ -115,10 +120,46 @@ labels describe sensitivity to the tested palette values, not semantic
 correctness, application support, contrast, or real installation.
 Hand-written mappings are outside this report.
 
+### Contrast audit
+
+Run `python3 scripts/contrast_audit.py` and
+`python3 -m unittest tests/contrast_audit_test.py`. The CI summary reports
+representative opaque foreground/background pairs, including text, diagnostics,
+selected states, non-text indicators and a purely decorative divider. These are
+palette-level measurements, not proof that any application or its rendered,
+transparent or blended states conform to WCAG.
+
+The report uses WCAG 2.2 reference targets of 4.5:1 for normal text and 3:1 for
+necessary non-text indicators. Decorative elements have no target; whether an
+actual divider is decorative must be determined in its usage context. Ratios
+are compared without rounding, even though the report displays two decimals.
+The targets identify known low contrast; they are not waived by a passing CI
+result. CI checks against the individually recorded ratio floors in
+`palette/contrast-baseline.json`, which are truncated to six decimals from
+the current palette so existing low-contrast pairs remain visible but may not
+silently regress. Review the report and update the baseline deliberately when
+changing a pair or accepting a regression; the baseline is not a color source.
+
+The current palette includes low-contrast comments, keywords, popup and selected
+text, and several diagnostic colors. See the report for the full current list.
+The optional High Contrast palette must meet the reference targets for every
+non-decorative pair in this audit, while preserving the original palette.
+CI fails if one of these measured pairs falls below its target. The VS Code
+badge and debugging/remote status foreground/background pairs are also tested.
+Inkdrop's separately selectable variant is deferred. These checks do not cover
+all rendered states, ANSI colors, alpha blending or application overrides.
+
+The targets are based on [WCAG 2.2 contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
+The audited pairings include representative Neovim highlights and Inkdrop
+syntax/editor mappings; other applications can use different foregrounds,
+transparency and backgrounds.
+
 The following hand-written files contain mappings or tool-specific settings rather
 than generated color data:
 
 - `neovim/colors/hadal.lua`
+- `neovim/colors/hadal-high-contrast.lua`
 - `neovim/lua/hadal/bufferline.lua`
 - `neovim/lazy.lua`
 - `inkdrop/package.json` and `inkdrop/styles/{ui,syntax,preview}.css`
