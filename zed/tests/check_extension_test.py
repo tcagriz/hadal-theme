@@ -4,6 +4,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
 import tarfile
 import tempfile
@@ -58,8 +59,9 @@ class ZedExtensionTest(unittest.TestCase):
         with self.assertRaisesRegex(CHECK.ZedExtensionError, "invalid"):
             CHECK.validate_manifest(self.root / "extension.toml")
 
+        manifest = (ROOT / "extension.toml").read_text()
         (self.root / "extension.toml").write_text(
-            (ROOT / "extension.toml").read_text().replace('version = "0.1.0"', 'version = "bad"')
+            re.sub(r'^version = "[^"]+"', 'version = "bad"', manifest, flags=re.MULTILINE)
         )
         self.assert_invalid("version must be semver")
 
@@ -76,6 +78,11 @@ class ZedExtensionTest(unittest.TestCase):
             "\n".join(line for line in manifest.splitlines() if not line.startswith("repository ="))
         )
         self.assert_invalid("missing: repository")
+
+    def test_changelog_must_match_manifest_version(self):
+        changelog = self.root / "CHANGELOG.md"
+        changelog.write_text("# Changelog\n\n## 9.9.9\n")
+        self.assert_invalid("CHANGELOG.md has no")
 
     def test_invalid_theme_json_fails(self):
         (self.root / "themes" / "hadal.json").write_text("{")

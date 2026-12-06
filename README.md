@@ -1,7 +1,7 @@
 # Hadal Theme Suite
 
-A unified **Hadal** color theme (based on the VS Code Abyss theme) for terminal and
-development tools, so your editor, shell, multiplexer and file tools all look the same.
+A unified **Hadal** color theme for terminal and development tools, so your editor,
+shell, multiplexer and file tools all look the same.
 
 - [Supported tools](#supported-tools)
 - [Platform support](#platform-support)

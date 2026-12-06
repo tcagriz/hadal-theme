@@ -1,7 +1,7 @@
 # Hadal for Inkdrop
 
-Dark theme for Inkdrop 6, based on the VS Code Abyss color theme. It themes the app
-UI, Markdown editor and preview as one package.
+Hadal is a dark theme for Inkdrop 6. It themes the app UI, Markdown editor and
+preview as one package.
 
 The package follows Inkdrop's unified-theme cascade layers and covers dark tags,
 note status, task progress, acrylic surfaces, syntax highlighting, Markdown
@@ -42,6 +42,7 @@ diagrams from the current Inkdrop CSS palette:
 
 ```sh
 npm ci
+npx puppeteer browsers install chrome
 npx generate-palette
 npm run check:coverage
 npm run capture-preview

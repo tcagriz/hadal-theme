@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7
+
+- Clarify Hadal branding in package metadata and documentation.
+- Install the browser explicitly for palette generation in package workflows.
+
 ## 0.1.6
 
 - Align Inkdrop UI, editor and preview fallbacks with the current unified-theme

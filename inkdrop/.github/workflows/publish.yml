@@ -43,7 +43,11 @@ jobs:
       - name: Verify publish workflow secret isolation
         run: python3 tests/publish_workflow_test.py
       - name: Install dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
         run: npm ci
+      - name: Install browser for palette generation
+        run: npx --no-install puppeteer browsers install chrome
       - name: Verify headless publication
         run: npm run check:publish
       - name: Generate palette

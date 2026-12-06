@@ -1,6 +1,6 @@
 # Hadal Abyss for Zed
 
-A deep-sea dark theme for [Zed](https://zed.dev), based on the VS Code Abyss theme.
+Hadal Abyss is a deep-sea dark theme for [Zed](https://zed.dev).
 
 ## Install
 
@@ -23,7 +23,7 @@ mkdir -p ~/.config/zed/themes
 cp themes/hadal.json ~/.config/zed/themes/hadal.json
 ```
 
-Then select **Hadal** in Zed's Theme Selector, or add it to `settings.json`:
+Then select **Hadal Abyss** in Zed's Theme Selector, or add it to `settings.json`:
 
 ```json
 "theme": {

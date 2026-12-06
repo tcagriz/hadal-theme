@@ -1,8 +1,8 @@
 {
   "name": "hadal",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "author": "tcagriz",
-  "description": "Hadal dark theme for Inkdrop, based on the VS Code Abyss color theme",
+  "description": "Hadal is a dark theme for Inkdrop",
   "keywords": [
     "dark",
     "inkdrop",

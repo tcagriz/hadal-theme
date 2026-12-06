@@ -245,7 +245,8 @@ Do not commit access tokens or other credentials.
   VSIX. A rerun compares the Marketplace VSIX SHA-256 before skipping an
   existing version; VSCE's `--skip-duplicate` closes only a concurrent-publish
   race.
-- **Inkdrop:** follow [`inkdrop/RELEASING.md`](inkdrop/RELEASING.md). Run
+- **Inkdrop:** follow [`inkdrop/RELEASING.md`](inkdrop/RELEASING.md). Install
+  the browser with `npx puppeteer browsers install chrome`, then run
   `npm run check:publish`, `npx generate-palette` and `npm run check:coverage`,
   then build one release tarball before the protected `production` approval.
   The publish job safely repacks that immutable tarball with a leading `./`

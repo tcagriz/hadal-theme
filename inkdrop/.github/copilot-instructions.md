@@ -36,6 +36,7 @@ Run from the package root:
 ```sh
 python3 tests/publish_workflow_test.py
 npm ci
+npx puppeteer browsers install chrome
 npm run check:publish
 npx generate-palette
 npm run check:coverage

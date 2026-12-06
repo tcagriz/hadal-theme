@@ -1,8 +1,7 @@
 # hadal.nvim
 
-Deep blue dark colorscheme for Neovim, based on the VS Code Abyss color theme.
-It covers the UI, Treesitter, LSP, diagnostics, diff, terminal colors and popular
-plugin groups.
+Hadal is a deep blue dark colorscheme for Neovim. It covers the UI, Treesitter,
+LSP, diagnostics, diff, terminal colors and popular plugin groups.
 
 ## Discover
 

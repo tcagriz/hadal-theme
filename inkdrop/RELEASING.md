@@ -28,6 +28,7 @@ have merged.
    python3 scripts/release.py metadata --kind inkdrop --tag "v$version"
    python3 tests/publish_workflow_test.py
    npm ci
+   npx puppeteer browsers install chrome
    npm run check:publish
    npx generate-palette
    npm run check:coverage
