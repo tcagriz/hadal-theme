@@ -258,7 +258,7 @@ It sets `ZSH_HIGHLIGHT_STYLES`, `ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE` and `FZF_DEFAU
 Note that it overwrites an existing `FZF_DEFAULT_OPTS`; append your other fzf flags after
 the `source` line. Open a new shell (or `source ~/.zshrc`) to apply.
 
-### tmux (catppuccin/tmux)
+### tmux
 
 Requires the [catppuccin/tmux](https://github.com/catppuccin/tmux) plugin. It reads the
 `@thm_*` colors only if they are not set yet, so Hadal must be sourced **before** the
@@ -314,10 +314,10 @@ starship cannot include other files, so the palette has to live inside your
 2. Copy the whole `[palettes.hadal]` table into `~/.config/starship.toml`.
 3. Set `palette = 'hadal'` as a **top-level** key, above any `[table]` header.
 
-The palette uses Catppuccin color names (`red`, `peach`, `surface0`, `text`, ...), as many
-starship presets do. Modules that reference a palette name, for example
-`fg:peach` or `bg:surface0`, change automatically. Modules that use literal hex colors or
-the 16 ANSI names are not affected.
+The Hadal palette defines color names such as `red`, `peach`, `surface0` and `text`,
+which many starship presets also use. Modules that reference a palette name, for
+example `fg:peach` or `bg:surface0`, change automatically. Modules that use literal
+hex colors or the 16 ANSI names are not affected.
 Check the result with `starship explain` or just open a new prompt.
 
 If you copy the table, it will not follow later changes in this repo. Re-copy it after you
