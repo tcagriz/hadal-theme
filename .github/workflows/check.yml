@@ -22,7 +22,7 @@ jobs:
       - name: Palette schema and generators
         run: python3 -m unittest tests/build_test.py tests/port_conformance_test.py
       - name: Inkdrop hand-maintained mappings
-        run: python3 -m unittest tests/manual_mappings_test.InkdropMappingTest
+        run: python3 -m unittest tests.manual_mappings_test.InkdropMappingTest
       - name: Neovim mapping checks on supported versions
         run: |
           for version in 0.12.7 0.10.4; do
@@ -34,7 +34,7 @@ jobs:
             printf '%s  %s\n' "$sha" "$RUNNER_TEMP/nvim.tar.gz" | sha256sum --check -
             mkdir -p "$RUNNER_TEMP/nvim-$version"
             tar -xzf "$RUNNER_TEMP/nvim.tar.gz" -C "$RUNNER_TEMP/nvim-$version" --strip-components=1
-            PATH="$RUNNER_TEMP/nvim-$version/bin:$PATH" HADAL_REQUIRE_NVIM=1 python3 -m unittest tests/manual_mappings_test.NeovimMappingTest
+            PATH="$RUNNER_TEMP/nvim-$version/bin:$PATH" HADAL_REQUIRE_NVIM=1 python3 -m unittest tests.manual_mappings_test.NeovimMappingTest
           done
       - name: Mirror synchronization
         run: bash tests/sync_test.sh
