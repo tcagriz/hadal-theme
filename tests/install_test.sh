@@ -211,6 +211,24 @@ test_default_uses_isolated_home() {
   echo "ok - installer respects XDG_CONFIG_HOME"
 }
 
+test_high_contrast_is_opt_in_and_preserves_existing_files() {
+  fixture high-contrast
+  install herdr-app zed ghostty opencode neovim lsd >"$FIXTURE/default.txt"
+  install --high-contrast herdr-app zed ghostty opencode neovim lsd >"$FIXTURE/high.txt"
+  assert_eq "$(readlink "$CONFIG/herdr-app/themes/hadal-high-contrast.json")" "$ROOT/herdr-app/hadal-high-contrast.json"
+  assert_eq "$(readlink "$CONFIG/zed/themes/hadal.json")" "$ROOT/zed/themes/hadal.json"
+  assert_eq "$(readlink "$CONFIG/zed/themes/hadal-high-contrast.json")" "$ROOT/zed/themes/hadal-high-contrast.json"
+  cmp -s "$ROOT/ghostty/hadal-high-contrast" "$CONFIG/ghostty/themes/hadal-high-contrast"
+  assert_eq "$(readlink "$CONFIG/opencode/themes/hadal-high-contrast.json")" "$ROOT/opencode/hadal-high-contrast.json"
+  assert_eq "$(readlink "$CONFIG/nvim/colors/hadal-high-contrast.lua")" "$ROOT/neovim/colors/hadal-high-contrast.lua"
+  assert_eq "$(readlink "$CONFIG/nvim/lua/hadal/palette_high_contrast.lua")" "$ROOT/neovim/lua/hadal/palette_high_contrast.lua"
+  assert_eq "$(readlink "$CONFIG/lsd/colors.yaml")" "$ROOT/lsd/high-contrast.yaml"
+  assert_eq "$(readlink "$CONFIG/lsd/colors.yaml.bak")" "$ROOT/lsd/colors.yaml"
+  install --high-contrast herdr-app zed ghostty opencode neovim lsd >"$FIXTURE/repeat.txt"
+  assert_eq "$(readlink "$CONFIG/lsd/colors.yaml.bak")" "$ROOT/lsd/colors.yaml"
+  echo "ok - high contrast is opt-in and preserves existing files"
+}
+
 test_dry_run_writes_nothing
 test_symlink_install_is_idempotent
 test_copy_install_is_idempotent
@@ -222,3 +240,4 @@ test_broken_symlink_is_backed_up
 test_ghostty_copy_backs_up_and_is_idempotent
 test_ghostty_broken_symlink_preserves_backup
 test_default_uses_isolated_home
+test_high_contrast_is_opt_in_and_preserves_existing_files

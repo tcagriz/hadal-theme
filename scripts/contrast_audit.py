@@ -94,9 +94,20 @@ def audit(palette, baseline):
     return rows, regressions
 
 
-def report(rows, regressions):
+def audit_high_contrast(palette):
+    baseline = {case[0]: 1.0 for case in CASES}
+    rows, _ = audit(build.high_contrast_palette(palette), baseline)
+    failures = [
+        f"{name}: {ratio:.6f}:1 below target {target:.1f}:1"
+        for name, _, _, _, _, _, ratio, target, result in rows
+        if result == "below target"
+    ]
+    return rows, failures
+
+
+def report(rows, regressions, high_contrast=False):
     lines = [
-        "# Hadal contrast audit",
+        "# Hadal High Contrast audit" if high_contrast else "# Hadal contrast audit",
         "",
         "Representative opaque palette pairs; not an application-wide WCAG audit.",
         "Threshold comparisons use unrounded ratios; displayed ratios are rounded.",
@@ -110,10 +121,14 @@ def report(rows, regressions):
             f"| {name} | `{fg_role}` {fg} | `{bg_role}` {bg} | {category} | "
             f"{ratio:.2f}:1 | {target_text} | {result} |"
         )
-    lines.extend(["", "## Regression check", ""])
+    lines.extend(["", "## Target check" if high_contrast else "## Regression check", ""])
     lines.extend(f"- {error}" for error in regressions)
     if not regressions:
-        lines.append("No representative pair is below the reviewed baseline.")
+        lines.append(
+            "All representative non-decorative pairs meet their reference targets."
+            if high_contrast else
+            "No representative pair is below the reviewed baseline."
+        )
     return "\n".join(lines) + "\n"
 
 
@@ -121,11 +136,13 @@ def main():
     try:
         baseline = json.loads(Path(BASELINE).read_text(encoding="utf-8"))
         rows, regressions = audit(build.P, baseline)
+        high_rows, failures = audit_high_contrast(build.P)
     except (OSError, ValueError, KeyError) as error:
         print(f"contrast audit error: {error}", file=sys.stderr)
         return 1
     print(report(rows, regressions), end="")
-    return 1 if regressions else 0
+    print("\n" + report(high_rows, failures, high_contrast=True), end="")
+    return 1 if regressions or failures else 0
 
 
 if __name__ == "__main__":

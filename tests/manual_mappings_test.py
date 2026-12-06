@@ -96,11 +96,14 @@ class NeovimMappingTest(unittest.TestCase):
                 "NVIM_LOG_FILE": str(profile / "nvim.log"),
                 "HADAL_ROOT": str(ROOT / "neovim"),
             })
-            result = subprocess.run(
-                [nvim, "--headless", "-u", "NONE", "-l", str(ROOT / "tests" / "manual_mappings.lua")],
-                cwd=ROOT, env=env, text=True, capture_output=True, timeout=60,
-            )
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            for script in (ROOT / "tests" / "manual_mappings.lua",
+                           ROOT / "neovim" / "tests" / "smoke.lua"):
+                with self.subTest(script=script.name):
+                    result = subprocess.run(
+                        [nvim, "--headless", "-u", "NONE", "-l", str(script)],
+                        cwd=ROOT, env=env, text=True, capture_output=True, timeout=60,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == "__main__":

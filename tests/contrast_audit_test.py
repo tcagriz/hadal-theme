@@ -69,6 +69,27 @@ class ContrastAuditTest(unittest.TestCase):
                     redirect_stdout(StringIO()), redirect_stderr(StringIO()):
                 self.assertEqual(audit.main(), 1)
 
+    def test_high_contrast_meets_representative_targets_and_detects_regression(self):
+        rows, failures = audit.audit_high_contrast(self.palette)
+        self.assertEqual(failures, [])
+        self.assertTrue(all(row[-1] in ("pass", "N/A") for row in rows))
+        self.palette["variants"]["high_contrast"]["ui"]["comment"] = self.palette["core"]["bg"]
+        _, failures = audit.audit_high_contrast(self.palette)
+        self.assertTrue(any(failure.startswith("Comments:") for failure in failures))
+
+    def test_vscode_high_contrast_badges_and_status_text(self):
+        theme = json.loads(build.VARIANT_OUTPUTS[
+            "vscode/themes/hadal-high-contrast-color-theme.json"
+        ]())
+        colors = theme["colors"]
+        for prefix in ("badge", "activityBarBadge", "statusBar.debugging", "statusBarItem.remote"):
+            with self.subTest(prefix=prefix):
+                self.assertGreaterEqual(
+                    audit.contrast(colors[prefix + "Foreground" if "." in prefix else prefix + ".foreground"],
+                                   colors[prefix + "Background" if "." in prefix else prefix + ".background"]),
+                    4.5,
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

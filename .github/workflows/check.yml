@@ -32,6 +32,9 @@ jobs:
       - name: Package VS Code extension
         working-directory: vscode
         run: npx --yes @vscode/vsce@4.1.1 package --out hadal-ci.vsix
+      - name: Verify packaged VS Code themes
+        working-directory: vscode
+        run: python tests/publish_workflow_test.py --vsix hadal-ci.vsix
       - name: Inkdrop release workflow
         run: python inkdrop/tests/publish_workflow_test.py
       - name: Install Inkdrop development dependencies
