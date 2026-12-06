@@ -5,9 +5,64 @@ on:
   pull_request:
 
 jobs:
+  platform:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Generated files and checkout policies
+        run: python -m unittest tests.build_test tests.port_conformance_test tests.checkout_line_endings_test
+      - name: Verify generated outputs
+        run: python scripts/build.py --check
+      - name: Validate Zed extension and generated JSON
+        run: python zed/tests/check_extension.py
+      - name: VS Code release workflow
+        run: python vscode/tests/publish_workflow_test.py
+      - name: Package VS Code extension
+        working-directory: vscode
+        run: npx --yes @vscode/vsce@4.1.1 package --out hadal-ci.vsix
+      - name: Inkdrop release workflow
+        run: python inkdrop/tests/publish_workflow_test.py
+      - name: Install Inkdrop development dependencies
+        working-directory: inkdrop
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: npm ci
+      - name: Generate Inkdrop palette
+        working-directory: inkdrop
+        run: npx generate-palette
+      - name: Verify Inkdrop publication
+        working-directory: inkdrop
+        run: npm run check:publish
+      - name: Verify Inkdrop theme mappings
+        working-directory: inkdrop
+        run: python tests/theme_coverage_test.py
+      - name: Package Inkdrop theme
+        working-directory: inkdrop
+        run: npm pack --dry-run
+      - name: Isolated Bash installer tests
+        if: runner.os != 'Windows'
+        shell: bash
+        run: bash tests/install_test.sh
+
   generated-files:
+    needs: platform
+    if: always()
     runs-on: ubuntu-latest
     steps:
+      - name: Verify platform matrix
+        env:
+          PLATFORM_RESULT: ${{ needs.platform.result }}
+        run: test "$PLATFORM_RESULT" = success
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:

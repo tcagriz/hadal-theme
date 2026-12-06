@@ -106,7 +106,7 @@ def set_palette(palette):
 
 
 def load_palette(path=PALETTE_PATH):
-    palette = json.loads(Path(path).read_text())
+    palette = json.loads(Path(path).read_text(encoding="utf-8"))
     set_palette(palette)
     return palette
 
@@ -994,13 +994,13 @@ def main():
     stale = []
     for rel, fn in OUTPUTS.items():
         path = ROOT / rel
-        content = fn()
+        content = fn().encode("utf-8")
         if check:
-            if not path.exists() or path.read_text() != content:
+            if not path.exists() or path.read_bytes() != content:
                 stale.append(rel)
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content)
+            path.write_bytes(content)
             print("wrote", rel)
     if stale:
         print("out of date:", *stale, sep="\n  ")

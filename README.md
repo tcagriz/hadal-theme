@@ -37,17 +37,17 @@ Other ports are installed from this monorepo:
 
 ## Platform support
 
-The theme definitions contain no platform-specific binaries. The project has been
-tested on macOS; Linux and Windows compatibility below is not a visual or end-to-end
-verification.
+The theme definitions contain no platform-specific binaries. CI checks generated
+bytes, JSON, VS Code and Inkdrop packages, and Zed metadata on Linux, macOS and
+Windows. These checks do not verify application rendering or end-to-end installation.
 
 | Component | macOS | Linux | Windows |
 | --- | --- | --- | --- |
 | VS Code extension | available | available | available |
 | Inkdrop theme | tested | Inkdrop 6 supports it; untested | Inkdrop 6 supports it; untested |
-| `hadal.nvim` | tested | expected; untested | expected; untested |
-| Standalone theme files | available | expected; untested | expected; untested |
-| `install.sh` | tested | expected; untested | not native; requires bash and Windows-specific config paths |
+| `hadal.nvim` | tested | headless CI smoke test | expected; untested |
+| Standalone theme files | generated-file CI | generated-file CI | generated-file CI |
+| `install.sh` | tested | isolated CI tests | not native; requires bash and Windows-specific config paths |
 
 - `install.sh` uses `$XDG_CONFIG_HOME` or `~/.config` and plain bash. The documented
   shell commands below target macOS and Linux.
