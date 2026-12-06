@@ -37,6 +37,9 @@ jobs:
         env:
           PUPPETEER_SKIP_DOWNLOAD: "true"
         run: npm ci
+      - name: Install Chrome for Inkdrop palette generation
+        working-directory: inkdrop
+        run: npx puppeteer browsers install chrome
       - name: Generate Inkdrop palette
         working-directory: inkdrop
         run: npx generate-palette
