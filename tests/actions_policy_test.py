@@ -57,6 +57,17 @@ DEPENDABOT = {
 
 
 class ActionsPolicyTest(unittest.TestCase):
+    def test_mirror_parity_is_read_only_and_not_a_pr_check(self):
+        text = (ROOT / ".github" / "workflows" / "mirror-parity.yml").read_text()
+        events = text.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+        self.assertIn("workflow_dispatch:", events)
+        self.assertIn("schedule:", events)
+        self.assertNotIn("pull_request", events)
+        self.assertNotIn("push:", events)
+        self.assertIn("permissions:\n  contents: read\n", text)
+        self.assertIn("persist-credentials: false", text)
+        self.assertIn("python3 scripts/mirror_parity.py --github-summary", text)
+
     def test_neovim_downloads_are_pinned_and_checksum_verified(self):
         text = NEOVIM_WORKFLOW.read_text()
         entries = re.findall(

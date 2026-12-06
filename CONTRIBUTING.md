@@ -190,6 +190,29 @@ Follow [SECURITY.md](SECURITY.md) and use private vulnerability reporting.
 
 ## Standalone mirrors
 
+The read-only mirror parity report compares the committed default branch of this
+repository with the default branch of each standalone mirror:
+
+```sh
+python3 scripts/mirror_parity.py
+python3 -m unittest tests/mirror_parity_test.py
+```
+
+The report lists the source and mirror commit SHA and branch for each package,
+plus tracked file, content and Git mode differences. `match` means the trees
+match, `different` means they diverge, and `error` means the comparison could
+not be completed. Exit codes are 0, 1 and 2 respectively. The same report runs
+daily and on demand in the **mirror parity** Actions workflow; its summary is
+available on the workflow run. It uses public repositories and read-only access,
+not production credentials, and never modifies the source or mirror repositories.
+It is not a PR check and does not block unrelated changes.
+
+A temporary difference is expected between merging a package change here and
+merging its reviewed mirror sync. Check both reported commits and any in-flight
+sync PR before treating it as unexpected. Investigate persistent differences or
+errors, then use the protected, reviewed synchronization flow below rather than
+changing a mirror's default branch directly.
+
 After the package change is committed in `hadal-theme`, synchronize the dedicated
 repository from a clean monorepo:
 

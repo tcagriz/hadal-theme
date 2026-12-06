@@ -96,6 +96,8 @@ jobs:
           done
       - name: Mirror synchronization
         run: bash tests/sync_test.sh
+      - name: Mirror parity fixtures
+        run: python3 -m unittest tests/mirror_parity_test.py
       - name: Shell scripts
         run: shellcheck install.sh scripts/sync.sh tests/install_test.sh tests/sync_test.sh
       - name: Installer filesystem behavior
