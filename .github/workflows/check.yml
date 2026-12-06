@@ -20,7 +20,9 @@ jobs:
         with:
           node-version: "24"
       - name: Generated files and checkout policies
-        run: python -m unittest tests.build_test tests.port_conformance_test tests.checkout_line_endings_test
+        run: >
+          python -m unittest tests.build_test tests.port_conformance_test
+          tests.checkout_line_endings_test tests.vscode_install_smoke_test
       - name: Verify generated outputs
         run: python scripts/build.py --check
       - name: Validate Zed extension and generated JSON

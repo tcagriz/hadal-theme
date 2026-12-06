@@ -143,6 +143,11 @@ assertions in a temporary HOME/XDG profile. Neovim 0.10+ is required for the
 headless portion; it is skipped if unavailable locally and required in CI.
 These checks do not prove contrast or real Inkdrop/plugin rendering.
 
+Use the [application verification matrix](docs/application-verification.md)
+for real-app checks, isolated-profile instructions, supported OS/version evidence
+and known gaps. Package/schema checks and synthetic browser fixtures are not
+evidence that a desktop application loaded or rendered a theme.
+
 ## Validation
 
 Run the smallest relevant checks before committing:
