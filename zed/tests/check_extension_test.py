@@ -38,6 +38,10 @@ class ZedExtensionTest(unittest.TestCase):
         with self.assertRaisesRegex(CHECK.ZedExtensionError, message):
             manifest = CHECK.validate_manifest(self.root / "extension.toml")
             CHECK.validate_theme(self.root / "themes" / "hadal.json", manifest)
+            CHECK.validate_theme(
+                self.root / "themes" / "hadal-high-contrast.json",
+                manifest, "Hadal Abyss High Contrast",
+            )
             CHECK.expected_files(self.root)
 
     def test_current_package_is_valid(self):
@@ -158,6 +162,18 @@ class ZedExtensionTest(unittest.TestCase):
 
     def test_missing_license_fails(self):
         (self.root / "LICENSE").unlink()
+        with self.assertRaisesRegex(CHECK.ZedExtensionError, "missing package files"):
+            CHECK.expected_files(self.root)
+
+    def test_high_contrast_theme_is_required_and_named(self):
+        path = self.root / "themes" / "hadal-high-contrast.json"
+        manifest = CHECK.validate_manifest(self.root / "extension.toml")
+        theme = json.loads(path.read_text())
+        theme["themes"][0]["name"] = "Hadal Abyss"
+        path.write_text(json.dumps(theme))
+        with self.assertRaisesRegex(CHECK.ZedExtensionError, "Hadal Abyss High Contrast"):
+            CHECK.validate_theme(path, manifest, "Hadal Abyss High Contrast")
+        path.unlink()
         with self.assertRaisesRegex(CHECK.ZedExtensionError, "missing package files"):
             CHECK.expected_files(self.root)
 

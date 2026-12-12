@@ -1,6 +1,6 @@
 id = "hadal-abyss-theme"
 name = "Hadal Abyss Theme"
-version = "0.1.1"
+version = "0.2.0"
 schema_version = 1
 authors = ["tcagriz"]
 description = "Hadal Abyss is a deep-sea dark theme for Zed."

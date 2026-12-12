@@ -75,6 +75,45 @@ Colors that have no VS Code equivalent (agent status colors, markdown headings,
 plugin-specific groups, diagnostic tints) were chosen for this project.
 The full list is in [`palette/palette.json`](palette/palette.json).
 
+## Optional High Contrast variant
+
+The original Hadal remains the default. The High Contrast variant improves
+representative opaque text and indicator pairs; it is not a claim of full
+application-wide WCAG conformance. Terminal ANSI colors, transparency, plugin
+colors and application overrides can still have low contrast. Inkdrop's
+separately selectable variant is deferred.
+
+In this source checkout, install the variant for supported tools with:
+
+```sh
+./install.sh --dry-run --high-contrast
+./install.sh --high-contrast
+```
+
+The installer does not change your application settings. It respects
+`XDG_CONFIG_HOME`, backs up a replaced theme-owned file and refuses to overwrite
+an existing backup. In particular, lsd has one `colors.yaml`: switching variants
+replaces that file with a backup. The `snippets` installer places both variants
+under the Hadal configuration directory.
+
+| Tool | Select or apply High Contrast |
+| --- | --- |
+| VS Code | Select **Hadal High Contrast** in Preferences: Color Theme after installing a version containing it. |
+| Zed | Select **Hadal Abyss High Contrast** after installing the variant file or development extension. Catalog publication remains pending. |
+| Neovim | Use `vim.cmd.colorscheme("hadal-high-contrast")`. Restart or reapply bufferline highlights after switching themes. |
+| herdr-app | Select `hadal-high-contrast` in settings. |
+| Ghostty / cmux terminal | Set `theme = hadal-high-contrast` or run `cmux themes set hadal-high-contrast`. |
+| cmux chrome | Merge `~/.config/hadal/cmux/hadal-high-contrast.json` into your cmux configuration. |
+| opencode 2.x | Set `"name": "hadal-high-contrast"` in the existing theme setting. For 1.x, install `opencode/v1/hadal-high-contrast.json` as a separate theme and select `hadal-high-contrast` in `tui.json`. |
+| lsd | Use `./install.sh --high-contrast lsd`; keep `color.theme: custom`. |
+| zsh / tmux / WezTerm | Use the `hadal-high-contrast` snippet in place of the regular snippet. |
+| lazygit | Use `~/.config/hadal/lazygit/high-contrast.yml` in `LG_CONFIG_FILE`, or merge its `gui.theme` into your configuration. |
+| starship | Copy `[palettes.hadal-high-contrast]` from `~/.config/hadal/starship/hadal-high-contrast.toml` and set `palette = 'hadal-high-contrast'`. |
+| Herdr TUI | Merge the `[theme.custom]` table from `~/.config/hadal/herdr-tui/high-contrast.toml`. |
+
+These are source-checkout instructions; published VS Code and Neovim packages
+gain the variant only after their respective mirror and release updates.
+
 ## Quick start
 
 ```sh

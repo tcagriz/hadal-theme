@@ -42,7 +42,7 @@ class CheckoutLineEndingsTest(unittest.TestCase):
             files = [
                 ".gitattributes", "palette/palette.json", "scripts/build.py",
                 "install.sh", "tests/sync_test.sh",
-                "inkdrop/scripts/publish.mjs", *build.OUTPUTS,
+                "inkdrop/scripts/publish.mjs", *build.OUTPUTS, *build.VARIANT_OUTPUTS,
             ]
             for name in files:
                 target = source / name
@@ -57,7 +57,7 @@ class CheckoutLineEndingsTest(unittest.TestCase):
                 "commit", "-qm", "Fixture",
             )
             expected = {name: generator().encode("utf-8")
-                        for name, generator in build.OUTPUTS.items()}
+                        for name, generator in {**build.OUTPUTS, **build.VARIANT_OUTPUTS}.items()}
             for policy in ("false", "true"):
                 with self.subTest(core_autocrlf=policy):
                     checkout = root / f"checkout-{policy}"

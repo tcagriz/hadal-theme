@@ -1,6 +1,7 @@
 -- Hadal highlights for bufferline.nvim.
 -- Without lazy.nvim: require("bufferline").setup({ highlights = require("hadal.bufferline") })
-local c = require("hadal.palette")
+local high_contrast = vim.g.colors_name == "hadal-high-contrast"
+local c = require(high_contrast and "hadal.palette_high_contrast" or "hadal.palette")
 local idle, sel, fill = c.line, c.bg, c.side
 
 local function state(fg)

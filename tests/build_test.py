@@ -37,6 +37,23 @@ EXPECTED_OUTPUTS = {
     "lsd/colors.yaml",
     "lazygit/config.yml",
 }
+EXPECTED_VARIANT_OUTPUTS = {
+    "vscode/themes/hadal-high-contrast-color-theme.json",
+    "zed/themes/hadal-high-contrast.json",
+    "neovim/lua/hadal/palette_high_contrast.lua",
+    "herdr-app/hadal-high-contrast.json",
+    "wezterm/hadal-high-contrast.lua",
+    "ghostty/hadal-high-contrast",
+    "cmux/hadal-high-contrast.json",
+    "opencode/hadal-high-contrast.json",
+    "opencode/v1/hadal-high-contrast.json",
+    "tmux/hadal-high-contrast.conf",
+    "starship/hadal-high-contrast.toml",
+    "zsh/hadal-high-contrast.zsh",
+    "herdr-tui/high-contrast.toml",
+    "lsd/high-contrast.yaml",
+    "lazygit/high-contrast.yml",
+}
 
 
 def valid_palette():
@@ -115,6 +132,18 @@ class PaletteSchemaTest(unittest.TestCase):
                 palette["name"] = invalid
                 self.assert_invalid(palette, "name must be a non-empty string")
 
+    def test_variant_override_validation(self):
+        for group, values, message in (
+            ("unknown", {"fg": "#ffffff"}, r"high_contrast\.unknown"),
+            ("ui", {"unknown": "#ffffff"}, r"high_contrast\.ui\.unknown"),
+            ("ui", {"comment": "bad"}, r"high_contrast\.ui\.comment"),
+            ("ui", {}, r"high_contrast\.ui"),
+        ):
+            with self.subTest(group=group, values=values):
+                palette = valid_palette()
+                palette["variants"]["high_contrast"][group] = values
+                self.assert_invalid(palette, message)
+
 
 class GeneratorTest(unittest.TestCase):
     def setUp(self):
@@ -126,6 +155,7 @@ class GeneratorTest(unittest.TestCase):
     def test_output_map_coverage_is_explicit(self):
         self.assertEqual(set(BUILD.OUTPUTS), EXPECTED_OUTPUTS)
         self.assertEqual(len(BUILD.OUTPUTS), len(EXPECTED_OUTPUTS))
+        self.assertEqual(set(BUILD.VARIANT_OUTPUTS), EXPECTED_VARIANT_OUTPUTS)
 
     def test_every_generator_is_deterministic_and_byte_stable(self):
         BUILD.set_palette(normalized_palette())
@@ -153,6 +183,7 @@ class GeneratorTest(unittest.TestCase):
             path.write_bytes(b"first\r\nsecond\r\n")
             with patch.object(BUILD, "ROOT", root), \
                     patch.object(BUILD, "OUTPUTS", {"test.txt": lambda: "first\nsecond\n"}), \
+                    patch.object(BUILD, "VARIANT_OUTPUTS", {}), \
                     patch.object(sys, "argv", ["build.py", "--check"]), \
                     redirect_stdout(StringIO()):
                 with self.assertRaises(SystemExit) as error:
@@ -165,16 +196,45 @@ class GeneratorTest(unittest.TestCase):
             root = Path(directory)
             with patch.object(BUILD, "ROOT", root), \
                     patch.object(BUILD, "OUTPUTS", {"test.txt": lambda: "caf\u00e9\n"}), \
+                    patch.object(BUILD, "VARIANT_OUTPUTS", {}), \
                     patch.object(sys, "argv", ["build.py"]), \
                     redirect_stdout(StringIO()):
                 BUILD.main()
             self.assertEqual((root / "test.txt").read_bytes(), b"caf\xc3\xa9\n")
 
     def test_generated_json_is_valid(self):
-        for relative_path, generator in BUILD.OUTPUTS.items():
+        for relative_path, generator in {**BUILD.OUTPUTS, **BUILD.VARIANT_OUTPUTS}.items():
             if relative_path.endswith(".json"):
                 with self.subTest(output=relative_path):
                     json.loads(generator())
+
+    def test_variant_outputs_are_deterministic_and_do_not_mutate_base(self):
+        BUILD.set_palette(self.original)
+        base = {path: generator() for path, generator in BUILD.OUTPUTS.items()}
+        for path, generator in BUILD.VARIANT_OUTPUTS.items():
+            with self.subTest(output=path):
+                output = generator()
+                self.assertEqual(output, generator())
+                self.assertEqual((ROOT / path).read_bytes(), output.encode("utf-8"))
+                self.assertEqual(BUILD.P, self.original)
+        self.assertEqual(base, {path: generator() for path, generator in BUILD.OUTPUTS.items()})
+
+    def test_variant_restores_palette_after_error(self):
+        def fail():
+            raise RuntimeError("generator failed")
+        with self.assertRaisesRegex(RuntimeError, "generator failed"):
+            BUILD.variant_output(fail)()
+        self.assertEqual(BUILD.P, self.original)
+
+    def test_variant_outputs_respond_to_overrides(self):
+        baseline = {path: generator() for path, generator in BUILD.VARIANT_OUTPUTS.items()}
+        changed = deepcopy(self.original)
+        changed["variants"]["high_contrast"]["core"]["fg"] = "#000000"
+        changed["variants"]["high_contrast"]["ui"]["border"] = "#000000"
+        BUILD.set_palette(changed)
+        for path, generator in BUILD.VARIANT_OUTPUTS.items():
+            with self.subTest(output=path):
+                self.assertNotEqual(baseline[path], generator())
 
 
 if __name__ == "__main__":

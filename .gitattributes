@@ -14,3 +14,4 @@
 *.mjs text eol=lf
 *.ps1 text eol=lf
 /ghostty/hadal text eol=lf
+/ghostty/hadal-high-contrast text eol=lf

@@ -18,9 +18,9 @@ repository, so do not submit that ID or a generic Hadal name.
    ```
 
 5. In Zed, use **Extensions → Install Dev Extension**, select the clean
-   `hadal-zed` checkout and choose **Hadal Abyss** in the Theme Selector. Verify
-   the editor, UI, terminal, diagnostics and Markdown surfaces render without
-   errors.
+   `hadal-zed` checkout and choose **Hadal Abyss** and **Hadal Abyss High
+   Contrast** in the Theme Selector. Verify the editor, UI, terminal, diagnostics
+   and Markdown surfaces render without errors.
 6. Read Zed's current publishing prerequisites, license requirements,
    contributing guide and AI policy. Confirm `hadal-abyss-theme` is still absent
    from the registry immediately before submission.
@@ -48,11 +48,11 @@ Add this entry to `extensions.toml`:
 ```toml
 [hadal-abyss-theme]
 submodule = "extensions/hadal-abyss-theme"
-version = "0.1.1"
+version = "0.2.0"
 ```
 
 Verify that the submodule commit is reachable from the mirror's `main`, its
-`extension.toml` version is still `0.1.1`, and then run:
+`extension.toml` version is still `0.2.0`, and then run:
 
 ```sh
 pnpm sort-extensions
