@@ -229,6 +229,23 @@ test_high_contrast_is_opt_in_and_preserves_existing_files() {
   echo "ok - high contrast is opt-in and preserves existing files"
 }
 
+test_snippet_instructions_follow_selected_variant() {
+  fixture snippet-variants
+  install --dry-run snippets >"$FIXTURE/default.txt"
+  install --dry-run --high-contrast snippets >"$FIXTURE/high.txt"
+  assert_contains "$FIXTURE/default.txt" "source $CONFIG/hadal/zsh/hadal.zsh"
+  assert_contains "$FIXTURE/default.txt" "[palettes.hadal]"
+  assert_contains "$FIXTURE/default.txt" "$CONFIG/hadal/lazygit/config.yml"
+  assert_contains "$FIXTURE/high.txt" "source $CONFIG/hadal/zsh/hadal-high-contrast.zsh"
+  assert_contains "$FIXTURE/high.txt" "$CONFIG/hadal/tmux/hadal-high-contrast.conf"
+  assert_contains "$FIXTURE/high.txt" "[palettes.hadal-high-contrast]"
+  assert_contains "$FIXTURE/high.txt" "$CONFIG/hadal/wezterm/hadal-high-contrast.lua"
+  assert_contains "$FIXTURE/high.txt" "$CONFIG/hadal/herdr-tui/high-contrast.toml"
+  assert_contains "$FIXTURE/high.txt" "$CONFIG/hadal/cmux/hadal-high-contrast.json"
+  assert_contains "$FIXTURE/high.txt" "$CONFIG/hadal/lazygit/high-contrast.yml"
+  echo "ok - snippet instructions follow the selected variant"
+}
+
 test_dry_run_writes_nothing
 test_symlink_install_is_idempotent
 test_copy_install_is_idempotent
@@ -241,3 +258,4 @@ test_ghostty_copy_backs_up_and_is_idempotent
 test_ghostty_broken_symlink_preserves_backup
 test_default_uses_isolated_home
 test_high_contrast_is_opt_in_and_preserves_existing_files
+test_snippet_instructions_follow_selected_variant

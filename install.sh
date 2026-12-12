@@ -132,15 +132,23 @@ for tool in "${TOOLS[@]}"; do
           place "$f" "$CONFIG/hadal/$t/$(basename "$f")"
         done
       done
+      name=hadal
+      herdr_theme=theme.toml
+      lazygit_theme=config.yml
+      if [ "$HIGH_CONTRAST" = 1 ]; then
+        name=hadal-high-contrast
+        herdr_theme=high-contrast.toml
+        lazygit_theme=high-contrast.yml
+      fi
       cat <<EOF
   Include them from your own configs:
-    zsh       source $CONFIG/hadal/zsh/hadal.zsh        (after your plugins)
-    tmux      source-file $CONFIG/hadal/tmux/hadal.conf   (before catppuccin loads)
-    starship  copy the [palettes.hadal] table into starship.toml, set palette = 'hadal'
-    wezterm   config.colors = dofile("$CONFIG/hadal/wezterm/hadal.lua")
-    herdr-tui merge $CONFIG/hadal/herdr-tui/theme.toml into ~/.config/herdr/config.toml
-    cmux      merge $CONFIG/hadal/cmux/hadal.json into ~/.config/cmux/cmux.json (or: cmux config set)
-    lazygit   merge the gui.theme block of $CONFIG/hadal/lazygit/config.yml into your lazygit config
+    zsh       source $CONFIG/hadal/zsh/$name.zsh        (after your plugins)
+    tmux      source-file $CONFIG/hadal/tmux/$name.conf   (before catppuccin loads)
+    starship  copy the [palettes.$name] table into starship.toml, set palette = '$name'
+    wezterm   config.colors = dofile("$CONFIG/hadal/wezterm/$name.lua")
+    herdr-tui merge $CONFIG/hadal/herdr-tui/$herdr_theme into ~/.config/herdr/config.toml
+    cmux      merge $CONFIG/hadal/cmux/$name.json into ~/.config/cmux/cmux.json (or: cmux config set)
+    lazygit   merge the gui.theme block of $CONFIG/hadal/lazygit/$lazygit_theme into your lazygit config
 EOF
       ;;
   esac
