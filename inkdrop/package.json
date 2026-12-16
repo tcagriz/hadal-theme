@@ -27,7 +27,7 @@
     "check:publish": "node --test tests/publish_test.mjs"
   },
   "devDependencies": {
-    "@inkdropapp/theme-dev-helpers": "^0.7.2"
+    "@inkdropapp/theme-dev-helpers": "^0.7.3"
   },
   "engines": {
     "inkdrop": "^6.0.0"
